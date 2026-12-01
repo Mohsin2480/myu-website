@@ -1,0 +1,87 @@
+/*
+ * AWS Student Builder Group MYU: design tokens (from docs/ASBG-MYU-Design-Language.md v2.1).
+ * This is the ONLY place colours, type, radii, shadows and spacing modules are defined.
+ * Tailwind's default palette, radii, shadows and font sizes are reset so pages can only
+ * use brand values. Change a value here and every page, the admin panel and error pages follow.
+ */
+
+@theme {
+  /* ---------- colour (Part 2.1). Dark theme only. ---------- */
+  --color-*: initial;
+  --color-bg: #0f1517; /* default background */
+  --color-bg-deep: #0a0f10; /* flagship sections only */
+  --color-surface-1: #151d1f; /* cards, highlighted rows */
+  --color-surface-2: #1b2527; /* cards on cards */
+  --color-line-cell: #2a3735; /* cell outlines, card borders (decorative) */
+  --color-line-divider: #44524f; /* hairlines, input borders */
+  --color-text-1: #f2f5f4; /* headlines, key information */
+  --color-text-2: #b3bfbc; /* body, taglines, eyebrows */
+  --color-text-3: #8c9a97; /* labels, fine print */
+  --color-mint: #1ee37b; /* the signal: one payoff phrase, icons, primary actions */
+  --color-mint-600: #19c26a; /* large fills and hover on mint */
+  --color-teal: #14b8a6; /* secondary cell fill, never text */
+  --color-ink: #0a0f10; /* the only text colour allowed on mint */
+  --color-white: #ffffff; /* partner logo plates and sticker art only */
+
+  /* ---------- type (Part 3) ---------- */
+  --font-sans: var(--font-noto-sans), "Noto Sans", system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", ui-monospace, monospace;
+
+  /* Web scale keeps the poster ratios (each level ~1.6x+ the next), fluid from 360px to 1280px. */
+  --text-*: initial;
+  --text-display: clamp(3rem, 1.83rem + 5.2vw, 6rem); /* 48 → 96 px */
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+  --text-title: clamp(2.25rem, 1.66rem + 2.6vw, 4rem); /* 36 → 64 px */
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 700;
+  --text-heading: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem); /* 26 → 40 px */
+  --text-heading--line-height: 1.12;
+  --text-heading--letter-spacing: -0.01em;
+  --text-heading--font-weight: 700;
+  --text-subheading: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20 → 24 px: card titles */
+  --text-subheading--line-height: 1.2;
+  --text-subheading--font-weight: 700;
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); /* 17 → 18 px */
+  --text-body--line-height: 1.4;
+  --text-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* 13 → 14 px: labels, eyebrows, data keys */
+  --text-label--line-height: 1.3;
+
+  --text-shadow-glow: 0 0 48px rgb(30 227 123 / 0.3); /* mint payoff phrase */
+
+  /* ---------- shape ---------- */
+  --radius-*: initial;
+  --radius-tag: 6px; /* tags, buttons, inputs */
+  --radius-bar: 2px; /* eyebrow bar */
+  --radius-plate: 10px; /* logo plates, thumbnails */
+  --radius-tile: 18px; /* cards, tiles, dialogs */
+  --radius-pill: 9999px; /* pills, outline buttons, check circles */
+
+  --shadow-*: initial;
+  --shadow-glow: 0 0 60px rgb(30 227 123 / 0.18); /* featured card only */
+
+  /* ---------- layout ---------- */
+  --container-content: 75rem; /* 1200 px max content width */
+  --container-prose: 42rem;
+
+  /* ---------- motion ---------- */
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  /* One grid module: cells, section rhythm and the background texture (half a module) derive from it. */
+  --m: 2rem; /* 32 px on mobile */
+  --texture: rgb(68 90 87 / 0.3);
+  --grad: linear-gradient(135deg, #1ee37b 0%, #14b8a6 100%);
+  --glow-bg: radial-gradient(circle, rgb(30 227 123 / 0.16) 0%, rgb(30 227 123 / 0.05) 35%, transparent 62%);
+  --marquee-duration: 40s;
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --m: 4rem; /* 64 px on tablet and desktop */
+  }
+}

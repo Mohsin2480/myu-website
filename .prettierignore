@@ -1,0 +1,8 @@
+.next
+node_modules
+.data
+public
+assets-src
+docs/ASBG-MYU-Design-Language.md
+docs/AWS-SBG-MYU-website-spec-for-kiro.md
+package-lock.json
