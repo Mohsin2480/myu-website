@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* ---------- base ---------- */
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text-1);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  /* One visible focus style everywhere: 2px mint ring, 2px gap. */
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 2px;
+    border-radius: var(--radius-tag);
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* ---------- design-language utilities ---------- */
+
+/* Payoff phrase: mint + glow. One per section. */
+@utility hl {
+  color: var(--color-mint);
+  text-shadow: var(--text-shadow-glow);
+}
+
+/* CAPS label voice: 600, +20% tracking. */
+@utility t-label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Data voice: dates, times, venues, links, email, phone. */
+@utility t-data {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Faint background grid at half a module, faded with a radial mask. */
+@utility texture {
+  background-image:
+    linear-gradient(var(--texture) 1px, transparent 1px),
+    linear-gradient(90deg, var(--texture) 1px, transparent 1px);
+  background-size: calc(var(--m) / 2) calc(var(--m) / 2);
+  background-position: -0.5px -0.5px;
+  mask-image: radial-gradient(ellipse 80% 80% at var(--tx, 70%) var(--ty, 40%), #000 20%, transparent 100%);
+}
+
+@utility glow-bg {
+  background: var(--glow-bg);
+  border-radius: 9999px;
+}
+
+@utility bg-grad {
+  background: var(--grad);
+}
+
+/* Section rhythm: two modules top and bottom. */
+@utility section-y {
+  padding-block: calc(var(--m) * 2);
+}
+
+/* ---------- marquee (respects reduced motion) ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100% !important;
+    justify-content: center;
+  }
+  .marquee-track [data-dup] {
+    display: none;
+  }
+}
+
+/* ---------- native dialog backdrop ---------- */
+dialog::backdrop {
+  background: rgb(10 15 16 / 0.85);
+}
+
+/* ---------- markdown content (event descriptions) ---------- */
+.prose-brand {
+  color: var(--color-text-2);
+  max-width: var(--container-prose);
+}
+.prose-brand > * + * {
+  margin-top: 1em;
+}
+.prose-brand h2,
+.prose-brand h3 {
+  color: var(--color-text-1);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 1.6em;
+}
+.prose-brand h2 {
+  font-size: var(--text-subheading);
+}
+.prose-brand h3 {
+  font-size: var(--text-body);
+}
+.prose-brand strong {
+  color: var(--color-text-1);
+  font-weight: 600;
+}
+.prose-brand a {
+  color: var(--color-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--color-mint);
+}
+.prose-brand ul,
+.prose-brand ol {
+  padding-left: 1.25em;
+}
+.prose-brand ul {
+  list-style: square;
+}
+.prose-brand ol {
+  list-style: decimal;
+}
+.prose-brand li::marker {
+  color: var(--color-mint);
+}
+.prose-brand code {
+  font-family: var(--font-mono);
+  color: var(--color-text-1);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-tag);
+  padding: 0.1em 0.35em;
+  font-size: 0.92em;
+}
+.prose-brand blockquote {
+  border-left: 3px solid var(--color-mint);
+  padding-left: 1em;
+}
+.prose-brand hr {
+  border-color: var(--color-line-divider);
+}
+.prose-brand table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prose-brand th,
+.prose-brand td {
+  border-bottom: 1.5px solid var(--color-line-divider);
+  padding: 0.5em 0.75em 0.5em 0;
+  text-align: left;
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- Source for public/brand/og.png (1200×630 social share image). Render with any headless browser. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;800&family=Source+Code+Pro:wght@700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0f1517;
+        color: #f2f5f4;
+        font-family: "Noto Sans", sans-serif;
+        position: relative;
+      }
+      .texture {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(68, 90, 87, 0.3) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(68, 90, 87, 0.3) 1px, transparent 1px);
+        background-size: 45px 45px;
+        background-position: -0.5px -0.5px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 80% at 75% 35%, #000 20%, transparent 100%);
+      }
+      .glow {
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        right: -320px;
+        top: -380px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(30, 227, 123, 0.16) 0%,
+          rgba(30, 227, 123, 0.05) 35%,
+          transparent 62%
+        );
+      }
+      .cell {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+      }
+      .o {
+        border: 1.5px solid #2a3735;
+      }
+      .mint {
+        background: #1ee37b;
+      }
+      .teal {
+        background: #14b8a6;
+      }
+      .grad {
+        background: linear-gradient(135deg, #1ee37b 0%, #14b8a6 100%);
+      }
+      .content {
+        position: absolute;
+        left: 90px;
+        top: 78px;
+        right: 90px;
+        bottom: 78px;
+        display: flex;
+        flex-direction: column;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .lockup img {
+        width: 64px;
+        height: 64px;
+      }
+      .org {
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        line-height: 1.25;
+        text-transform: uppercase;
+      }
+      .org span {
+        display: block;
+        color: #1ee37b;
+      }
+      .eyebrow {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #b3bfbc;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 6px;
+        height: 1.25em;
+        background: #1ee37b;
+        border-radius: 2px;
+      }
+      h1 {
+        margin-top: 18px;
+        font-size: 104px;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+      .hl {
+        color: #1ee37b;
+        text-shadow: 0 0 48px rgba(30, 227, 123, 0.3);
+      }
+      .link {
+        margin-top: 28px;
+        font-family: "Source Code Pro", monospace;
+        font-weight: 700;
+        font-size: 26px;
+        color: #b3bfbc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="texture"></div>
+    <div class="glow"></div>
+    <!-- cell field top-right, on 90px modules -->
+    <div class="cell o" style="left: 840px; top: 0"></div>
+    <div class="cell o" style="left: 930px; top: 0"></div>
+    <div class="cell o" style="left: 1020px; top: 0"></div>
+    <div class="cell o" style="left: 1110px; top: 0"></div>
+    <div class="cell o" style="left: 930px; top: 90px"></div>
+    <div class="cell o" style="left: 1020px; top: 90px"></div>
+    <div class="cell o" style="left: 1110px; top: 90px"></div>
+    <div class="cell mint" style="left: 1110px; top: 0"></div>
+    <div class="cell teal" style="left: 1020px; top: 90px"></div>
+    <div class="cell grad" style="left: 1110px; top: 180px"></div>
+    <!-- corner cluster bottom-left -->
+    <div class="cell grad" style="left: 0; top: 540px"></div>
+    <div class="cell o" style="left: 90px; top: 540px"></div>
+    <div class="cell o" style="left: 0; top: 450px"></div>
+    <div class="content">
+      <div class="lockup">
+        <img src="../public/brand/mark.png" alt="" />
+        <div class="org">AWS Student<br />Builder Group<span>MYU</span></div>
+      </div>
+      <div class="eyebrow">Official AWS student community</div>
+      <h1>Learn, build &amp; grow<br />with <span class="hl">AWS.</span></h1>
+      <div class="link">meetup.com/aws-sbg-at-muslim-youth-university</div>
+    </div>
+  </body>
+</html>
