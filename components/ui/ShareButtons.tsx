@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { LinkedInIcon, WhatsAppIcon } from "./icons";
 
 const btn =
-  "inline-flex min-h-11 items-center gap-2 rounded-tag border-[1.5px] border-line-cell px-4 text-label font-semibold text-text-1 transition-colors hover:border-line-divider hover:bg-surface-2";
+  "inline-flex h-11 items-center gap-2 rounded-full border border-rule-strong px-4 text-small font-bold text-ink transition-colors duration-[var(--dur-fast)] hover:border-ink hover:bg-concrete";
 
 const noopSubscribe = () => () => {};
 
@@ -20,7 +20,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
   const enc = encodeURIComponent;
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="t-label text-text-3">Share</h2>
+      <h2 className="text-small font-bold text-ink-3">Share this event</h2>
       <ul className="flex flex-wrap gap-2">
         {canShare ? (
           <li>
@@ -29,7 +29,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
               className={btn}
               onClick={() => navigator.share({ title, url }).catch(() => {})}
             >
-              <Share2 aria-hidden className="size-4 text-mint" /> Share
+              <Share2 aria-hidden className="size-4 text-mint-ink" /> Share
             </button>
           </li>
         ) : null}
@@ -40,7 +40,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <WhatsAppIcon className="size-4 text-mint" /> WhatsApp
+            <WhatsAppIcon className="size-4 text-mint-ink" /> WhatsApp
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
@@ -51,7 +51,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <LinkedInIcon className="size-4 text-mint" /> LinkedIn
+            <LinkedInIcon className="size-4 text-mint-ink" /> LinkedIn
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
@@ -70,9 +70,9 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
             }}
           >
             {copied ? (
-              <Check aria-hidden className="size-4 text-mint" />
+              <Check aria-hidden className="size-4 text-mint-ink" />
             ) : (
-              <Link2 aria-hidden className="size-4 text-mint" />
+              <Link2 aria-hidden className="size-4 text-mint-ink" />
             )}
             <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
           </button>

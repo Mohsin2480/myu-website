@@ -1,9 +1,10 @@
+import { CircleAlert, CircleCheck } from "lucide-react";
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { cn } from "@/lib/format";
 
-/* surface-1 fill, 1.5 px divider border, mint border on focus. */
+/* White field, 1.5 px control border (3.4:1), ink border and ring on focus. */
 const control =
-  "w-full rounded-tag border-[1.5px] border-line-divider bg-surface-1 px-4 text-body text-text-1 placeholder:text-text-3 transition-colors duration-150 focus:border-mint focus-visible:outline-offset-0 aria-[invalid=true]:border-text-1 disabled:opacity-60";
+  "w-full rounded-sm border border-rule-strong bg-panel px-4 text-body text-ink placeholder:text-ink-3 transition-[border-color,box-shadow] duration-[var(--dur-fast)] hover:border-ink-3 focus:border-ink focus:shadow-[0_0_0_3px_var(--color-mint)] focus-visible:outline-none aria-[invalid=true]:border-ink aria-[invalid=true]:bg-amber-wash disabled:opacity-60";
 
 type FieldProps = {
   label: string;
@@ -27,19 +28,19 @@ function FieldShell({
 }: FieldProps & { id: string; children: ReactNode }) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className={cn("text-label font-semibold text-text-1", srLabel && "sr-only")}>
+      <label htmlFor={id} className={cn("text-small font-bold text-ink", srLabel && "sr-only")}>
         {label}
-        {optional ? <span className="font-normal text-text-3"> (optional)</span> : null}
+        {optional ? <span className="font-normal text-ink-3"> (optional)</span> : null}
       </label>
       {children}
       {hint && !error ? (
-        <p id={`${id}-hint`} className="text-label text-text-3">
+        <p id={`${id}-hint`} className="text-label text-ink-3">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} className="flex items-center gap-2 text-label font-semibold text-text-1">
-          <span aria-hidden className="inline-block size-2 flex-none rounded-bar bg-mint" />
+        <p id={`${id}-error`} className="flex items-start gap-1.5 text-small font-semibold text-ink">
+          <CircleAlert aria-hidden className="mt-0.5 size-4 flex-none" strokeWidth={2.5} />
           {error}
         </p>
       ) : null}
@@ -72,7 +73,7 @@ export function Input({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className={cn(control, "min-h-12")}
+        className={cn(control, "h-12")}
         {...rest}
       />
     </FieldShell>
@@ -125,7 +126,7 @@ export function Select({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className={cn(control, "min-h-12 pr-10")}
+        className={cn(control, "h-12 pr-10")}
         {...rest}
       >
         {children}
@@ -134,7 +135,7 @@ export function Select({
   );
 }
 
-/** Mint toggle checkbox with a label to its right. */
+/** Checkbox with its label to the right; the whole row is the hit target. */
 export function Checkbox({
   label,
   hint,
@@ -150,15 +151,15 @@ export function Checkbox({
         id={id}
         type="checkbox"
         aria-describedby={hint ? `${id}-hint` : undefined}
-        className="mt-0.5 size-5 flex-none cursor-pointer accent-mint"
+        className="mt-0.5 size-5 flex-none cursor-pointer accent-ink"
         {...rest}
       />
-      <div className="flex flex-col gap-1">
-        <label htmlFor={id} className="cursor-pointer text-body font-semibold text-text-1">
+      <div className="flex flex-col gap-0.5">
+        <label htmlFor={id} className="cursor-pointer text-body font-semibold text-ink">
           {label}
         </label>
         {hint ? (
-          <p id={`${id}-hint`} className="text-label text-text-3">
+          <p id={`${id}-hint`} className="text-label text-ink-3">
             {hint}
           </p>
         ) : null}
@@ -169,17 +170,21 @@ export function Checkbox({
 
 /** Form-level status message (success or error), announced to screen readers. */
 export function FormStatus({ tone, children }: { tone: "success" | "error"; children: ReactNode }) {
+  const Icon = tone === "success" ? CircleCheck : CircleAlert;
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "rounded-tag border-[1.5px] px-4 py-3 text-body",
-        tone === "success"
-          ? "border-mint bg-surface-2 text-text-1"
-          : "border-text-1 bg-surface-2 text-text-1",
+        "flex items-start gap-3 rounded-sm px-4 py-3 text-body text-ink",
+        tone === "success" ? "bg-mint-wash" : "bg-amber-wash",
       )}
     >
-      {children}
+      <Icon
+        aria-hidden
+        className={cn("mt-1 size-5 flex-none", tone === "success" ? "text-mint-ink" : "text-ink")}
+        strokeWidth={2.5}
+      />
+      <div>{children}</div>
     </div>
   );
 }

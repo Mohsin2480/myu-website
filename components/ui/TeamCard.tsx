@@ -3,9 +3,9 @@ import { Mail } from "lucide-react";
 import mark from "@/public/brand/mark.png";
 import type { TeamMember } from "@/lib/validators";
 import { Badge } from "./Badge";
-import { Card } from "./Card";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./icons";
 
+/** Portrait, name, role, short bio and links. Open layout: no box around it. */
 export function TeamCard({
   member,
   headingLevel: H = "h3",
@@ -21,42 +21,43 @@ export function TeamCard({
   ].filter(Boolean) as Array<{ href: string; label: string; Icon: typeof LinkedInIcon }>;
 
   return (
-    <Card as="article" className="flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-square overflow-hidden border-b-[1.5px] border-line-cell bg-bg-deep">
+    <article className="group flex h-full flex-col gap-4">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-concrete">
         {member.photoUrl ? (
           <Image
             src={member.photoUrl}
             alt={`Photo of ${member.name}`}
             fill
             sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
             placeholder={member.photoBlur ? "blur" : "empty"}
             blurDataURL={member.photoBlur || undefined}
           />
         ) : (
           <div className="grid h-full place-items-center">
-            <div aria-hidden className="absolute inset-0 texture [--m:1.5rem]" />
-            <Image src={mark} alt="" aria-hidden className="relative size-16 opacity-60" sizes="64px" />
+            <span className="grid size-20 place-items-center rounded-lg bg-navy">
+              <Image src={mark} alt="" aria-hidden className="size-12" sizes="48px" />
+            </span>
           </div>
         )}
         {member.isSample ? (
-          <Badge variant="tag" className="absolute top-3 left-3">
+          <Badge variant="alert" className="absolute top-3 left-3">
             Sample
           </Badge>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <H className="text-subheading text-text-1">{member.name}</H>
-        <p className="t-label text-text-2">{member.role}</p>
-        {member.bio ? <p className="text-label leading-normal text-text-2">{member.bio}</p> : null}
+      <div className="flex flex-1 flex-col gap-1">
+        <H className="text-subheading text-ink">{member.name}</H>
+        <p className="text-small font-bold text-mint-ink">{member.role}</p>
+        {member.bio ? <p className="mt-1 text-small text-ink-2">{member.bio}</p> : null}
         {socials.length ? (
-          <ul className="mt-auto flex gap-1 pt-2">
+          <ul className="mt-auto flex gap-1 pt-3">
             {socials.map(({ href, label, Icon }) => (
               <li key={label}>
                 <a
                   href={href}
                   {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                  className="grid size-11 place-items-center rounded-tag text-text-2 transition-colors hover:bg-surface-2 hover:text-mint"
+                  className="grid size-11 place-items-center rounded-full text-ink-2 transition-colors hover:bg-concrete hover:text-ink"
                 >
                   <Icon className="size-5" />
                   <span className="sr-only">
@@ -69,6 +70,6 @@ export function TeamCard({
           </ul>
         ) : null}
       </div>
-    </Card>
+    </article>
   );
 }

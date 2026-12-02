@@ -1,35 +1,33 @@
 import type { Metadata } from "next";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { ButtonLink } from "@/components/ui/Button";
-import { Cells, glyphCells } from "@/components/ui/Cells";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow, Hl } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
-
-/* Question-mark pixel glyph (5×6), drawn with the design-language cell legend. */
-const lostGlyph = [".XXX.", "X...X", "...X.", "..G..", ".....", "..D.."];
 
 export default function NotFound() {
   return (
     <SiteChrome>
-      <section aria-labelledby="nf-title" className="relative isolate overflow-hidden section-y">
-        <div aria-hidden className="absolute inset-0 -z-10 texture" />
-        <div aria-hidden className="absolute -top-40 -right-60 -z-10 size-[44rem] max-w-none glow-bg" />
-        <Cells
-          cols={7}
-          rows={8}
-          className="top-0 right-0 -z-10 hidden [--m:2rem] md:block"
-          outlineField={[0, 0, 7, 8]}
-          cells={glyphCells(lostGlyph, 1, 1)}
-        />
-        <Container className="flex flex-col gap-6">
-          <Eyebrow>Error 404</Eyebrow>
-          <h1 id="nf-title" className="text-display">
-            Page not <Hl>found.</Hl>
+      <section aria-labelledby="nf-title" className="section-y">
+        <Container className="flex flex-col gap-8">
+          {/* the line runs out: track, then a gap, then a stop that isn't there */}
+          <svg aria-hidden viewBox="0 0 320 40" className="h-10 w-80 max-w-full">
+            <path d="M6 20 H170" stroke="#1ee37b" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="190" cy="20" r="12" fill="#0b1d2e" />
+            <circle cx="190" cy="20" r="5" fill="#1ee37b" />
+            <path
+              d="M220 20 H314"
+              stroke="#d8dfdc"
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeDasharray="2 18"
+            />
+          </svg>
+          <h1 id="nf-title" className="max-w-[14ch] text-display">
+            This stop isn’t on the line.
           </h1>
-          <p className="max-w-xl text-body text-text-2">
-            This page doesn&apos;t exist or has moved. Check the link, or head back to the home page.
+          <p className="max-w-xl text-lead text-ink-2">
+            The page doesn’t exist or has moved. Check the link, or head back to the start.
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/" icon="arrow">

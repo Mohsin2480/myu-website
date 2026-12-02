@@ -43,7 +43,7 @@ export function EventsTable({ events, pastIds }: { events: EventRecord[]; pastId
           label="Search events"
           srLabel
           type="search"
-          placeholder="Search events"
+          placeholder="Search events…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="md:w-72"
@@ -51,7 +51,7 @@ export function EventsTable({ events, pastIds }: { events: EventRecord[]; pastId
       </div>
 
       {shown.length === 0 ? (
-        <Card className="p-8 text-body text-text-2">
+        <Card className="p-8 text-body text-ink-2">
           {events.length === 0 ? "No events yet. Create your first one." : "No events match."}
         </Card>
       ) : (
@@ -71,8 +71,9 @@ export function EventsTable({ events, pastIds }: { events: EventRecord[]; pastId
                     <Link href={`/admin/events/${e.id}`} className="truncate text-subheading hover:underline">
                       {e.title}
                     </Link>
-                    <span className="t-data text-label text-text-3">
-                      {formatDate(e.startDateTime)} · /events/{e.slug}
+                    <span className="t-data text-label text-ink-3">
+                      {formatDate(e.startDateTime)}
+                      <span className="ml-3 text-ink-3">/events/{e.slug}</span>
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -93,7 +94,7 @@ export function EventsTable({ events, pastIds }: { events: EventRecord[]; pastId
                       title="Delete this event?"
                       body={
                         <>
-                          <strong className="text-text-1">{e.title}</strong> and its uploaded photos will be
+                          <strong className="text-ink">{e.title}</strong> and its uploaded photos will be
                           removed permanently.
                         </>
                       }

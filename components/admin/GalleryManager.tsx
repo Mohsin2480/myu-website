@@ -57,7 +57,7 @@ function ItemCard({
       <div className="relative">
         <Thumb src={item.imageUrl} alt={item.caption} />
         <div className="absolute top-2 left-2 flex gap-1">
-          {!item.isVisible ? <Badge className="bg-bg">Hidden</Badge> : null}
+          {!item.isVisible ? <Badge className="bg-ground">Hidden</Badge> : null}
         </div>
       </div>
       <Checkbox
@@ -100,7 +100,7 @@ function ItemCard({
           type="button"
           disabled={pending || isFirst}
           onClick={() => run(() => moveGalleryItemAction(item.id, -1), { quiet: true })}
-          className="grid size-10 place-items-center rounded-tag border-[1.5px] border-line-cell hover:bg-surface-2 disabled:opacity-40"
+          className="grid size-10 place-items-center rounded-sm border border-rule hover:bg-panel-2 disabled:opacity-40"
         >
           <ArrowUp aria-hidden className="size-4" />
           <span className="sr-only">Move {label} earlier</span>
@@ -109,7 +109,7 @@ function ItemCard({
           type="button"
           disabled={pending || isLast}
           onClick={() => run(() => moveGalleryItemAction(item.id, 1), { quiet: true })}
-          className="grid size-10 place-items-center rounded-tag border-[1.5px] border-line-cell hover:bg-surface-2 disabled:opacity-40"
+          className="grid size-10 place-items-center rounded-sm border border-rule hover:bg-panel-2 disabled:opacity-40"
         >
           <ArrowDown aria-hidden className="size-4" />
           <span className="sr-only">Move {label} later</span>
@@ -150,7 +150,7 @@ export function GalleryManager({
     <div className="flex flex-col gap-8">
       <Card className="grid gap-5 p-5 md:grid-cols-[1fr_1.4fr] md:p-6">
         <div className="flex flex-col gap-4">
-          <h2 className="t-label text-text-3">Upload photos</h2>
+          <h2 className="text-lead font-extrabold text-ink">Upload photos</h2>
           <Select
             label="Album for new photos"
             value={uploadAlbum}
@@ -177,7 +177,7 @@ export function GalleryManager({
               ))}
             </Select>
           ) : null}
-          <p className="text-label text-text-3">Add captions after uploading. Manage albums in Settings.</p>
+          <p className="text-label text-ink-3">Add captions after uploading. Manage albums in Settings.</p>
         </div>
         <ImageUploader
           mode={uploadMode}
@@ -231,7 +231,7 @@ export function GalleryManager({
       </div>
 
       {shown.length === 0 ? (
-        <Card className="p-8 text-body text-text-2">No photos here yet.</Card>
+        <Card className="p-8 text-body text-ink-2">No photos here yet.</Card>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((item) => {

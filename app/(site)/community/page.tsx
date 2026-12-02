@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Info } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import heroCommunity from "@/public/brand/hero-community.webp";
 import { getSettings } from "@/lib/data";
+import { PageHero } from "@/components/sections/PageHero";
+import { RewardsLine } from "@/components/sections/RewardsLine";
+import { SocialList } from "@/components/layout/SocialLinks";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Cells, CornerCluster } from "@/components/ui/Cells";
-import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/Section";
-import { Eyebrow, Hl, SectionHeading } from "@/components/ui/SectionHeading";
-import { SocialLinks } from "@/components/layout/SocialLinks";
+import { RouteBadge, SectionHeading } from "@/components/ui/SectionHeading";
+import { Sticker } from "@/components/ui/Sticker";
 
 const description =
   "AWS Student Builder Group is the official student-led AWS chapter on campus. Claim up to $579 of AWS student rewards and join the MYU builder community.";
@@ -22,12 +21,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/community" },
   openGraph: { url: "/community", title: "Community – AWS Student Builder Group MYU", description },
 };
-
-const rewards = [
-  { value: "$449", label: "12 months of Skill Builder Premium" },
-  { value: "$30", label: "AWS credits at 7 and 14 badges" },
-  { value: "$100", label: "AWS certification voucher at 21 badges" },
-];
 
 const questions = [
   {
@@ -57,125 +50,71 @@ export default async function CommunityPage() {
 
   return (
     <>
-      <section aria-labelledby="community-title" className="relative isolate overflow-hidden">
-        <div aria-hidden className="absolute inset-0 -z-10 texture [--tx:70%] [--ty:40%]" />
-        <div aria-hidden className="absolute -top-40 -right-60 -z-10 size-[46rem] max-w-none glow-bg" />
-        <Cells
-          cols={3}
-          rows={2}
-          className="top-0 right-0 -z-10 hidden md:block"
-          outlineField={[0, 0, 3, 2]}
-          cells={[
-            { c: 2, r: 0, kind: "mint" },
-            { c: 1, r: 1, kind: "grad" },
-            { c: 0, r: 0, kind: "teal" },
-          ]}
-        />
-        <CornerCluster className="-z-10" />
-        <Container className="grid items-center gap-10 py-[calc(var(--m)*1.5)] md:grid-cols-[1.1fr_1fr] md:py-[calc(var(--m)*2)]">
-          <div className="flex flex-col gap-6">
-            <Eyebrow>MYU</Eyebrow>
-            <h1 id="community-title" className="text-display">
-              Unlock <Hl>rewards</Hl>
-            </h1>
-            <p className="max-w-xl text-body text-pretty text-text-2">
-              AWS Student Builder Group is the official student-led AWS chapter on campus. We run hands-on
-              labs, certification preparation, events, and community meetups so members build together and
-              grow into cloud careers.
-            </p>
-            <div>
-              <ButtonLink
-                href={links.whatsapp}
-                iconLeft={<WhatsAppIcon className="size-5" />}
-                icon="external"
-              >
-                Join Community
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="mx-auto w-full max-w-md md:max-w-none">
-            <Image
-              src={heroCommunity}
-              alt="Illustration of an AWS swag kit: purple t-shirt, water bottle, tote bag, notebook, pen and sticker card"
-              sizes="(min-width: 768px) 45vw, 90vw"
-              className="h-auto w-full drop-shadow-[0_24px_48px_rgb(10_15_16/0.6)]"
-              loading="eager"
-              fetchPriority="high"
-              placeholder="blur"
-            />
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        id="community-title"
+        station="Community"
+        title="Unlock rewards"
+        lead="AWS Student Builder Group is the official student-led AWS chapter on campus. We run hands-on labs, certification preparation, events, and community meetups so members build together and grow into cloud careers."
+        aside={
+          <Sticker
+            src={heroCommunity}
+            alt="Sticker of an AWS swag kit: purple t-shirt, water bottle, tote bag, notebook, pen and sticker card"
+            tilt={4}
+            sizes="(min-width: 1024px) 38vw, 80vw"
+            priority
+            entrance
+            drift
+            className="mx-auto w-full max-w-[26rem] lg:max-w-none"
+          />
+        }
+      >
+        <div className="flex flex-wrap items-center gap-4">
+          <ButtonLink href={links.whatsapp} iconLeft={<WhatsAppIcon className="size-5" />} icon="external">
+            Join Community
+          </ButtonLink>
+          <RouteBadge>MYU</RouteBadge>
+        </div>
+      </PageHero>
 
-      <Section tone="deep" texture glow="left" labelledBy="rewards-title">
-        <SectionHeading
-          id="rewards-title"
-          eyebrow="AWS student rewards"
-          title={
-            <>
-              Claim up to <Hl>$579</Hl> of AWS rewards
-            </>
-          }
-          description="Create your AWS Builder account, verify with your student email or documents, and claim AWS student rewards. No credit card."
-        />
+      <Section tone="concrete" labelledBy="rewards-title" className="[--stop-bg:var(--color-concrete)]">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            id="rewards-title"
+            title="Claim up to $579 of AWS rewards"
+            description="Create your AWS Builder account, verify with your student email or documents, and claim AWS student rewards. No credit card."
+          />
+          <div className="flex-none">
+            <ButtonLink href={links.builderCenter} icon="external">
+              Claim Rewards
+            </ButtonLink>
+          </div>
+        </div>
 
         {giveaway.enabled && giveaway.text ? (
-          <div
-            role="status"
-            className="mt-8 flex items-start gap-3 rounded-tag border-[1.5px] border-line-divider bg-surface-1 px-4 py-3"
-          >
-            <Info aria-hidden className="mt-0.5 size-5 flex-none text-mint" />
-            <p className="text-body text-text-1">{giveaway.text}</p>
+          <div role="status" className="mt-10 flex items-start gap-4 rounded-md bg-amber px-5 py-4 text-navy">
+            <TriangleAlert aria-hidden className="mt-0.5 size-6 flex-none" strokeWidth={2.25} />
+            <p className="text-body font-semibold">{giveaway.text}</p>
           </div>
         ) : null}
 
-        <ul className="mt-[var(--m)] grid gap-4 md:grid-cols-3">
-          {rewards.map((r) => (
-            <li key={r.value}>
-              <Card className="flex h-full flex-col gap-3 p-6 md:p-8">
-                <p className="text-title text-text-1">{r.value}</p>
-                <p className="text-body text-text-2">{r.label}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-label text-text-3">Values from the AWS student rewards program.</p>
-          <ButtonLink href={links.builderCenter} icon="external">
-            Claim Rewards
-          </ButtonLink>
-        </div>
+        <RewardsLine className="mt-16" />
+        <p className="mt-10 text-small text-ink-3">Values from the AWS student rewards program.</p>
       </Section>
 
       <Section labelledBy="connected-title">
-        <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <SectionHeading
             id="connected-title"
-            eyebrow="Stay connected"
-            size="heading"
-            title={
-              <>
-                Find us <Hl>online.</Hl>
-              </>
-            }
-            description="Event updates, study groups and giveaways land here first."
+            title="Stay connected"
+            description="Event dates, study groups and giveaways are posted here first."
           />
-          <SocialLinks links={links} withLabels className="md:justify-end" />
+          <SocialList links={links} />
         </div>
       </Section>
 
-      <Section tone="deep" labelledBy="questions-title">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
-          <SectionHeading
-            id="questions-title"
-            eyebrow="Rewards FAQ"
-            size="heading"
-            title={
-              <>
-                <Hl>Questions</Hl>
-              </>
-            }
-          />
+      <Section tone="concrete" labelledBy="questions-title">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <SectionHeading id="questions-title" title="Questions about rewards" />
           <Accordion items={questions} numbered />
         </div>
       </Section>

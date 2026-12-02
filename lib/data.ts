@@ -47,11 +47,13 @@ export async function getEventBuckets() {
   return { upcoming, past };
 }
 
+/** One published event plus whether it has ended (refreshed every 15 minutes, like the lists). */
 export async function getPublishedEventBySlug(slug: string) {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
   cacheTag(TAGS.events);
-  return (await db.listEvents()).find((e) => e.slug === slug && e.isPublished) ?? null;
+  const event = (await db.listEvents()).find((e) => e.slug === slug && e.isPublished);
+  return event ? { ...event, isPast: db.isPastEvent(event) } : null;
 }
 
 export async function getVisibleTeam() {

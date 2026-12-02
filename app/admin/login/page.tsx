@@ -1,33 +1,30 @@
 import type { Metadata } from "next";
-import { Card } from "@/components/ui/Card";
-import { CornerCluster } from "@/components/ui/Cells";
+import heroHome from "@/public/brand/hero-home.webp";
 import { Lockup } from "@/components/ui/Lockup";
-import { Eyebrow, Hl } from "@/components/ui/SectionHeading";
+import { Sticker } from "@/components/ui/Sticker";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = { title: "Log in" };
 
 export default function LoginPage() {
   return (
-    <main id="main" className="relative isolate grid min-h-dvh place-items-center overflow-hidden px-4 py-12">
-      <div aria-hidden className="absolute inset-0 -z-10 texture [--tx:50%] [--ty:40%]" />
-      <div
-        aria-hidden
-        className="absolute top-1/3 left-1/2 -z-10 size-[40rem] max-w-none -translate-x-1/2 -translate-y-1/2 glow-bg"
-      />
-      <CornerCluster className="-z-10" />
-      <div className="flex w-full max-w-md flex-col gap-8">
-        <Lockup size="lg" />
-        <Card className="flex flex-col gap-6 p-6 md:p-8">
+    <main id="main" className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="flex flex-col justify-center gap-10 px-[var(--gutter)] py-14">
+        <div className="mx-auto flex w-full max-w-sm flex-col gap-10">
+          <Lockup />
           <div className="flex flex-col gap-3">
-            <Eyebrow>Admin</Eyebrow>
-            <h1 className="text-heading">
-              Welcome <Hl>back.</Hl>
-            </h1>
-            <p className="text-body text-text-2">Enter the admin password to manage the website.</p>
+            <h1 className="text-heading">Admin log in</h1>
+            <p className="text-body text-ink-2">
+              Enter the admin password to manage events, team, gallery and messages.
+            </p>
           </div>
           <LoginForm />
-        </Card>
+        </div>
+      </div>
+      <div aria-hidden className="relative hidden overflow-hidden on-navy lg:grid lg:place-items-center">
+        <span className="absolute top-0 bottom-0 left-24 w-1.5 rounded-full bg-mint" />
+        <span className="absolute top-1/2 left-[5.25rem] size-10 -translate-y-1/2 rounded-full bg-navy ring-[6px] ring-mint" />
+        <Sticker src={heroHome} alt="" tilt={-6} sizes="40vw" className="w-[26rem] max-w-[70%]" />
       </div>
     </main>
   );

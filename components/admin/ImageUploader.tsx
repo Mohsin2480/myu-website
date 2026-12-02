@@ -57,7 +57,7 @@ export function ImageUploader({
 
   return (
     <div className="flex flex-col gap-2">
-      <span id={`${id}-label`} className="text-label font-semibold text-text-1">
+      <span id={`${id}-label`} className="text-label font-semibold text-ink">
         {label}
       </span>
       <label
@@ -73,17 +73,17 @@ export function ImageUploader({
           if (!busy) handle(e.dataTransfer.files);
         }}
         className={cn(
-          "flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-tag border-[1.5px] border-dashed px-4 py-6 text-center transition-colors focus-within:border-mint",
-          dragging ? "border-mint bg-surface-2" : "border-line-divider bg-surface-1 hover:border-text-3",
+          "flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border border-dashed px-4 py-6 text-center transition-colors focus-within:border-mint",
+          dragging ? "border-mint bg-panel-2" : "hover:border-text-3 border-rule-strong bg-panel",
           (busy || mode === "none") && "cursor-not-allowed opacity-70",
         )}
       >
         {busy ? (
-          <LoaderCircle aria-hidden className="size-6 animate-spin text-mint" />
+          <LoaderCircle aria-hidden className="size-6 animate-spin text-mint-ink" />
         ) : (
-          <ImageUp aria-hidden className="size-6 text-mint" />
+          <ImageUp aria-hidden className="size-6 text-mint-ink" />
         )}
-        <span className="text-label font-semibold text-text-1">
+        <span className="text-label font-semibold text-ink">
           {busy
             ? `Uploading ${progress.done + 1 > progress.total ? progress.total : progress.done + 1} of ${progress.total}…`
             : mode === "none"
@@ -92,7 +92,7 @@ export function ImageUploader({
                 ? "Choose photos or drop them here"
                 : "Choose a photo or drop it here"}
         </span>
-        <span className="text-label text-text-3">{hint}</span>
+        <span className="text-label text-ink-3">{hint}</span>
         <input
           id={id}
           type="file"
