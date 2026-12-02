@@ -163,7 +163,7 @@ export function TeamForm({
           />
         </Card>
         <Card className="flex flex-col gap-4 p-5 md:p-6">
-          <h2 className="t-label text-text-3">Photo</h2>
+          <h2 className="text-lead font-extrabold text-ink">Photo</h2>
           {f.photoUrl ? (
             <Thumb
               src={f.photoUrl}

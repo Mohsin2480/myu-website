@@ -44,7 +44,7 @@ function Fieldset({ legend, children }: { legend: string; children: React.ReactN
   return (
     <Card as="fieldset" className="flex flex-col gap-5 p-5 md:p-6">
       <legend className="sr-only">{legend}</legend>
-      <h2 aria-hidden className="t-label text-text-3">
+      <h2 aria-hidden className="text-lead font-extrabold text-ink">
         {legend}
       </h2>
       {children}
@@ -134,7 +134,7 @@ export function EventForm({
             />
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-label font-semibold text-text-1">Full description (markdown)</span>
+                <span className="text-label font-semibold text-ink">Full description (markdown)</span>
                 <FilterTabs
                   label="Description view"
                   value={descTab}
@@ -156,11 +156,11 @@ export function EventForm({
                   onChange={(e) => set("description", e.target.value)}
                 />
               ) : (
-                <div className="min-h-48 rounded-tag border-[1.5px] border-line-divider bg-bg p-4">
+                <div className="min-h-48 rounded-sm border border-rule-strong bg-ground p-4">
                   {f.description ? (
                     <Markdown>{f.description}</Markdown>
                   ) : (
-                    <p className="text-text-3">Nothing to preview yet.</p>
+                    <p className="text-ink-3">Nothing to preview yet.</p>
                   )}
                 </div>
               )}
@@ -168,7 +168,7 @@ export function EventForm({
           </Fieldset>
 
           <Fieldset legend="When and where">
-            <p className="text-label text-text-3">Times are Pakistan time (PKT).</p>
+            <p className="text-label text-ink-3">Times are Pakistan time (PKT).</p>
             <div className="grid gap-5 sm:grid-cols-2">
               <Input
                 label="Starts"
@@ -222,7 +222,7 @@ export function EventForm({
 
           <Fieldset legend="Speakers">
             {f.speakers.length === 0 ? (
-              <p className="text-body text-text-2">No speakers added (optional).</p>
+              <p className="text-body text-ink-2">No speakers added (optional).</p>
             ) : null}
             {f.speakers.map((s, i) => (
               <div key={i} className="grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
@@ -327,7 +327,7 @@ export function EventForm({
                 img && setF((p) => ({ ...p, coverImageUrl: img.url, coverImageBlur: img.blurDataUrl }))
               }
             />
-            {errors.coverImageUrl ? <p className="text-label text-text-1">{errors.coverImageUrl}</p> : null}
+            {errors.coverImageUrl ? <p className="text-label text-ink">{errors.coverImageUrl}</p> : null}
           </Fieldset>
 
           <Fieldset legend="Event photos">
@@ -364,7 +364,7 @@ export function EventForm({
         </div>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-end gap-3 border-t-[1.5px] border-line-cell bg-bg/95 px-4 py-4 backdrop-blur md:-mx-8 md:px-8">
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-end gap-3 border-t border-rule bg-ground/95 px-4 py-4 backdrop-blur md:-mx-8 md:px-8">
         <ButtonLink href="/admin/events" variant="ghost">
           Cancel
         </ButtonLink>

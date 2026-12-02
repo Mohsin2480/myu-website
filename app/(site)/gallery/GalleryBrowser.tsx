@@ -22,7 +22,7 @@ export function GalleryBrowser({ albums, items, initialAlbum = "All" }: Props & 
   };
   const shown = album === "All" ? items : items.filter((i) => i.album === album);
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 border-t border-rule pt-8">
       {albums.length > 1 ? (
         <FilterTabs
           label="Filter by album"

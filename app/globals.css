@@ -4,27 +4,40 @@
 /* ---------- base ---------- */
 @layer base {
   html {
-    background: var(--color-bg);
-    color: var(--color-text-1);
+    background: var(--color-ground);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
+    scrollbar-color: var(--color-rule-strong) var(--color-concrete);
+    accent-color: var(--color-ink);
+    caret-color: var(--color-mint-ink);
+    -webkit-tap-highlight-color: transparent;
+    font-optical-sizing: auto;
   }
   body {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     text-rendering: optimizeLegibility;
+    font-kerning: normal;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
     background: var(--color-mint);
     color: var(--color-ink);
   }
-  /* Browser surfaces carry the brand too: scrollbar, caret, native controls, tap feedback. */
-  html {
-    scrollbar-color: var(--color-line-divider) var(--color-bg-deep);
-    accent-color: var(--color-mint);
-    caret-color: var(--color-mint);
-    -webkit-tap-highlight-color: transparent;
+  /* One focus style: 2px ring in the local ink (navy on white, mint on navy). */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
   }
   a,
   button,
@@ -35,26 +48,16 @@
   textarea {
     touch-action: manipulation;
   }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 0.08em;
+  }
   select option {
-    background-color: var(--color-surface-1);
-    color: var(--color-text-1);
+    background-color: var(--color-panel);
+    color: var(--color-ink);
   }
   dialog {
     overscroll-behavior: contain;
-  }
-  /* Counts and data line up. */
-  .t-data,
-  [data-numeric] {
-    font-variant-numeric: tabular-nums;
-  }
-  /* One visible focus style everywhere: 2px mint ring, 2px gap. */
-  :focus-visible {
-    outline: 2px solid var(--color-mint);
-    outline-offset: 2px;
-    border-radius: var(--radius-tag);
-  }
-  a {
-    text-underline-offset: 0.2em;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -63,55 +66,181 @@
   }
 }
 
-/* ---------- design-language utilities ---------- */
+/* ---------- utilities ---------- */
 
-/* Payoff phrase: mint + glow. One per section. */
-@utility hl {
-  color: var(--color-mint);
-  text-shadow: var(--text-shadow-glow);
+/* Navy sign panel: inverts text tokens and the focus ring inside it. */
+@utility on-navy {
+  background-color: var(--color-navy);
+  color: var(--color-on-navy);
+  --focus: var(--color-mint);
+  --color-ink: var(--color-on-navy);
+  --color-ink-2: var(--color-on-navy-2);
+  --color-ink-3: var(--color-on-navy-2);
+  --color-rule: var(--color-navy-line);
+  --color-rule-strong: #6f8aa3;
+  --color-mint-ink: var(--color-mint);
+  --color-panel: var(--color-navy-2);
+  --color-panel-2: var(--color-navy-2);
+  --color-concrete: var(--color-navy-2);
+  color-scheme: dark;
 }
 
-/* CAPS label voice: 600, +20% tracking. */
+/* Small label voice: 13 px, 600, sentence case. */
 @utility t-label {
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
-/* Data voice: dates, times, venues, links, email, phone. */
+/* Figures that line up: dates, times, counts, prices. */
 @utility t-data {
-  font-family: var(--font-mono);
-  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
   letter-spacing: 0;
 }
 
-/* Faint background grid at half a module, faded with a radial mask. */
-@utility texture {
-  background-image:
-    linear-gradient(var(--texture) 1px, transparent 1px),
-    linear-gradient(90deg, var(--texture) 1px, transparent 1px);
-  background-size: calc(var(--m) / 2) calc(var(--m) / 2);
-  background-position: -0.5px -0.5px;
-  mask-image: radial-gradient(ellipse 80% 80% at var(--tx, 70%) var(--ty, 40%), #000 20%, transparent 100%);
-}
-
-@utility glow-bg {
-  background: var(--glow-bg);
-  border-radius: 9999px;
-}
-
-@utility bg-grad {
-  background: var(--grad);
-}
-
-/* Section rhythm: two modules top and bottom. */
 @utility section-y {
-  padding-block: calc(var(--m) * 2);
+  padding-block: var(--section);
 }
 
-/* ---------- marquee (respects reduced motion) ---------- */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+
+/* ---------- the line (home page route) ---------- */
+
+/* A route wraps the stations. The track sits in the rail; the fill grows with scroll. */
+.route {
+  position: relative;
+}
+.route::before,
+.route::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: var(--route-start, 0);
+  bottom: var(--route-end, 0);
+  /* centre of the rail inside the 1240 px column */
+  left: calc(
+    max(0px, (100% - var(--container-content) - 2 * var(--gutter)) / 2) + var(--gutter) + var(--rail) / 2 -
+      var(--line-w) / 2
+  );
+  width: var(--line-w);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+.route::before {
+  background: var(--color-rule);
+}
+.route::after {
+  background: var(--color-mint);
+  transform-origin: top;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The mint fill follows page scroll; unsupported browsers show the full line. */
+    .route::after {
+      animation: route-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes route-fill {
+  from {
+    transform: scaleY(0.04);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* A station: the dot in the rail that lines up with a section heading. */
+.station-dot {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-mint);
+  box-shadow:
+    0 0 0 5px var(--stop-bg, var(--color-ground)),
+    inset 0 0 0 4px var(--color-ink);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .station-dot {
+      animation: station-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 60% contain 30%;
+    }
+  }
+}
+@keyframes station-arrive {
+  from {
+    background: var(--stop-bg, var(--color-ground));
+    transform: scale(0.7);
+  }
+  to {
+    background: var(--color-mint);
+    transform: scale(1);
+  }
+}
+
+/* ---------- stickers (the owner's illustrations) ---------- */
+.sticker {
+  filter: drop-shadow(0 1px 1px rgb(11 29 46 / 0.08)) drop-shadow(0 16px 22px rgb(11 29 46 / 0.22));
+  rotate: var(--tilt, -3deg);
+  transition:
+    rotate var(--dur) var(--ease-out),
+    translate var(--dur) var(--ease-out);
+}
+@media (hover: hover) {
+  .sticker:hover {
+    rotate: calc(var(--tilt, -3deg) * 0.4);
+    translate: 0 -4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-slap {
+    animation: sticker-slap 720ms var(--ease-out) 260ms both;
+  }
+  @supports (animation-timeline: view()) {
+    .sticker-drift {
+      animation: sticker-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes sticker-slap {
+  from {
+    opacity: 0;
+    transform: scale(1.12) rotate(6deg);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes sticker-drift {
+  from {
+    transform: translateY(2.5rem);
+  }
+  to {
+    transform: translateY(-2.5rem);
+  }
+}
+
+/* ---------- hero headline: one orchestrated entrance ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rise > * {
+    animation: var(--animate-arrive);
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+}
+
+/* ---------- ticker (respects reduced motion, pausable) ---------- */
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -121,7 +250,7 @@
   }
 }
 .marquee-track {
-  animation: marquee var(--marquee-duration) linear infinite;
+  animation: marquee 48s linear infinite;
 }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track,
@@ -141,76 +270,141 @@
   }
 }
 
+/* ---------- live dot (next session board) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: live 2.4s var(--ease-out) infinite;
+  }
+}
+@keyframes live {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ---------- route transitions (React <ViewTransition>) ---------- */
+::view-transition-old(.page) {
+  animation: 140ms var(--ease-in-out) both page-out;
+}
+::view-transition-new(.page) {
+  animation: 320ms var(--ease-out) both page-in;
+}
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes line-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
 /* ---------- native dialog backdrop ---------- */
 dialog::backdrop {
-  background: rgb(10 15 16 / 0.85);
+  background: rgb(11 29 46 / 0.72);
 }
 
 /* ---------- markdown content (event descriptions) ---------- */
-.prose-brand {
-  color: var(--color-text-2);
+.prose-line {
+  color: var(--color-ink-2);
   max-width: var(--container-prose);
-}
-.prose-brand > * + * {
-  margin-top: 1em;
-}
-.prose-brand h2,
-.prose-brand h3 {
-  color: var(--color-text-1);
-  font-weight: 700;
-  line-height: 1.15;
-  margin-top: 1.6em;
-}
-.prose-brand h2 {
-  font-size: var(--text-subheading);
-}
-.prose-brand h3 {
   font-size: var(--text-body);
 }
-.prose-brand strong {
-  color: var(--color-text-1);
-  font-weight: 600;
+.prose-line > * + * {
+  margin-top: 1em;
 }
-.prose-brand a {
-  color: var(--color-text-1);
+.prose-line h2,
+.prose-line h3 {
+  color: var(--color-ink);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-top: 1.8em;
+}
+.prose-line h2 {
+  font-size: var(--text-subheading);
+}
+.prose-line h3 {
+  font-size: var(--text-body);
+}
+.prose-line strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.prose-line a {
+  color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-mint);
+  text-decoration-color: var(--color-mint-ink);
 }
-.prose-brand ul,
-.prose-brand ol {
+.prose-line ul,
+.prose-line ol {
   padding-left: 1.25em;
 }
-.prose-brand ul {
-  list-style: square;
+.prose-line ul {
+  list-style: disc;
 }
-.prose-brand ol {
+.prose-line ol {
   list-style: decimal;
 }
-.prose-brand li::marker {
-  color: var(--color-mint);
+.prose-line li::marker {
+  color: var(--color-mint-ink);
 }
-.prose-brand code {
-  font-family: var(--font-mono);
-  color: var(--color-text-1);
-  background: var(--color-surface-2);
-  border-radius: var(--radius-tag);
+.prose-line code {
+  color: var(--color-ink);
+  background: var(--color-concrete);
+  border-radius: var(--radius-xs);
   padding: 0.1em 0.35em;
   font-size: 0.92em;
 }
-.prose-brand blockquote {
+.prose-line blockquote {
   border-left: 3px solid var(--color-mint);
   padding-left: 1em;
 }
-.prose-brand hr {
-  border-color: var(--color-line-divider);
+.prose-line hr {
+  border-color: var(--color-rule);
 }
-.prose-brand table {
+.prose-line table {
   width: 100%;
   border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
-.prose-brand th,
-.prose-brand td {
-  border-bottom: 1.5px solid var(--color-line-divider);
+.prose-line th,
+.prose-line td {
+  border-bottom: 1px solid var(--color-rule);
   padding: 0.5em 0.75em 0.5em 0;
   text-align: left;
 }

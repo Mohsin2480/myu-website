@@ -8,25 +8,25 @@ type Size = "md" | "sm";
 type Icon = "arrow" | "external" | ReactNode;
 
 /**
- * primary   = mint fill, ink text (the CTA voice: sentence case, weight 800)
- * secondary = outline pill, CAPS label (the pill voice)
- * ghost     = text link with a mint underline
+ * primary   = the one filled action: line mint with navy text
+ * secondary = outlined pill in the local ink
+ * ghost     = underlined text action
+ * Arrows only where the spec's copy carries one, or for links that leave the site.
  */
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 ease-brand disabled:cursor-not-allowed disabled:opacity-50 select-none";
+  "group/btn inline-flex select-none items-center justify-center gap-2 whitespace-nowrap pt-[0.12em] font-bold transition-[background-color,color,border-color,transform] duration-[var(--dur-fast)] ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45";
 
 const variants: Record<Variant, string> = {
-  primary: "rounded-tag bg-mint font-extrabold tracking-[-0.01em] text-ink hover:bg-mint-600",
-  secondary:
-    "rounded-pill border-2 border-text-1 font-semibold uppercase tracking-[0.16em] text-text-1 hover:bg-surface-2",
+  primary: "rounded-full bg-mint text-navy hover:bg-mint-press",
+  secondary: "rounded-full border-2 border-ink text-ink hover:bg-concrete",
   ghost:
-    "rounded-tag font-semibold text-text-1 underline decoration-mint decoration-2 underline-offset-[0.3em] hover:text-mint",
+    "rounded-xs text-ink underline decoration-mint-ink decoration-2 underline-offset-[0.35em] hover:decoration-ink",
 };
 
 const sizes: Record<Variant, Record<Size, string>> = {
-  primary: { md: "min-h-12 px-6 text-body", sm: "min-h-10 px-4 text-label" },
-  secondary: { md: "min-h-12 px-6 text-label", sm: "min-h-10 px-4 text-[0.75rem]" },
-  ghost: { md: "min-h-12 px-1 text-body", sm: "min-h-10 px-1 text-label" },
+  primary: { md: "h-12 px-6 text-body", sm: "h-10 px-4 text-small" },
+  secondary: { md: "h-12 px-6 text-body", sm: "h-10 px-4 text-small" },
+  ghost: { md: "min-h-12 px-0.5 text-body", sm: "min-h-10 px-0.5 text-small" },
 };
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", className?: string) {
@@ -35,9 +35,22 @@ export function buttonClasses(variant: Variant = "primary", size: Size = "md", c
 
 function IconFor({ icon }: { icon?: Icon }) {
   if (!icon) return null;
-  if (icon === "arrow") return <ArrowRight aria-hidden className="size-[1.1em] shrink-0" strokeWidth={2.5} />;
+  if (icon === "arrow")
+    return (
+      <ArrowRight
+        aria-hidden
+        className="size-[1.1em] shrink-0 transition-transform duration-[var(--dur)] ease-out group-hover/btn:translate-x-0.5"
+        strokeWidth={2.5}
+      />
+    );
   if (icon === "external")
-    return <ArrowUpRight aria-hidden className="size-[1.1em] shrink-0" strokeWidth={2.5} />;
+    return (
+      <ArrowUpRight
+        aria-hidden
+        className="size-[1.1em] shrink-0 transition-transform duration-[var(--dur)] ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+        strokeWidth={2.5}
+      />
+    );
   return (
     <span aria-hidden className="inline-flex shrink-0">
       {icon}

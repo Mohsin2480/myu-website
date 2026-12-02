@@ -19,7 +19,7 @@ function move<T>(list: T[], i: number, d: -1 | 1) {
 }
 
 const iconBtn =
-  "grid size-11 flex-none place-items-center rounded-tag border-[1.5px] border-line-cell text-text-1 hover:bg-surface-2 disabled:opacity-40";
+  "grid size-11 flex-none place-items-center rounded-sm border border-rule text-ink hover:bg-panel-2 disabled:opacity-40";
 
 function Section({
   id,
@@ -38,7 +38,7 @@ function Section({
         <h2 id={`${id}-h`} className="text-subheading">
           {title}
         </h2>
-        {description ? <p className="text-label text-text-3">{description}</p> : null}
+        {description ? <p className="text-label text-ink-3">{description}</p> : null}
       </div>
       {children}
     </Card>
@@ -260,12 +260,9 @@ export function SettingsForm({
         <Section id="albums" title="Gallery albums" description="Filters on the Gallery page, in this order.">
           <ul className="flex flex-col gap-2">
             {s.albums.map((a, i) => (
-              <li
-                key={a}
-                className="flex items-center gap-2 rounded-tag border-[1.5px] border-line-cell px-3 py-1"
-              >
+              <li key={a} className="flex items-center gap-2 rounded-sm border border-rule px-3 py-1">
                 <span className="flex-1 text-body">{a}</span>
-                <span className="t-data text-label text-text-3">{albumCounts[a] ?? 0}</span>
+                <span className="t-data text-label text-ink-3">{albumCounts[a] ?? 0}</span>
                 <button
                   type="button"
                   className={iconBtn}
@@ -319,13 +316,13 @@ export function SettingsForm({
               Add
             </Button>
           </div>
-          <p className="text-label text-text-3">
+          <p className="text-label text-ink-3">
             Photos in a removed album keep their album name and still show under it.
           </p>
         </Section>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex justify-end border-t-[1.5px] border-line-cell bg-bg/95 px-4 py-4 backdrop-blur md:-mx-8 md:px-8">
+      <div className="sticky bottom-0 z-10 -mx-4 flex justify-end border-t border-rule bg-ground/95 px-4 py-4 backdrop-blur md:-mx-8 md:px-8">
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Save settings"}
         </Button>
