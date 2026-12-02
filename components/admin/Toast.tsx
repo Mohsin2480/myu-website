@@ -28,20 +28,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-sm border bg-panel-2 px-4 py-3 shadow-[0_12px_32px_rgb(10_15_16/0.6)]",
+              "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-tag border-[1.5px] bg-surface-2 px-4 py-3 shadow-[0_12px_32px_rgb(10_15_16/0.6)]",
               t.tone === "success" ? "border-mint" : "border-text-1",
             )}
           >
             {t.tone === "success" ? (
-              <Check aria-hidden className="mt-0.5 size-5 flex-none text-mint-ink" />
+              <Check aria-hidden className="mt-0.5 size-5 flex-none text-mint" />
             ) : (
-              <CircleAlert aria-hidden className="mt-0.5 size-5 flex-none text-ink" />
+              <CircleAlert aria-hidden className="mt-0.5 size-5 flex-none text-text-1" />
             )}
-            <p className="flex-1 text-label leading-normal font-semibold text-ink">{t.message}</p>
+            <p className="flex-1 text-label leading-normal font-semibold text-text-1">{t.message}</p>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="-m-1 grid size-8 place-items-center rounded-sm text-ink-2 hover:text-ink"
+              className="-m-1 grid size-8 place-items-center rounded-tag text-text-2 hover:text-text-1"
             >
               <X aria-hidden className="size-4" />
               <span className="sr-only">Dismiss</span>

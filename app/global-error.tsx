@@ -13,7 +13,7 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en-GB">
-      <body className="min-h-screen bg-ground text-ink">
+      <body className="min-h-screen bg-bg text-text-1">
         <ErrorView reset={reset} digest={error.digest} />
       </body>
     </html>

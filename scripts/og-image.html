@@ -1,11 +1,10 @@
 <!doctype html>
-<!-- Source for public/brand/og.png (1200×630 social share image), "Builder Line" identity.
-     Render at 1200×630 with any headless browser from this folder. -->
+<!-- Source for public/brand/og.png (1200×630 social share image). Render with any headless browser. -->
 <html>
   <head>
     <meta charset="utf-8" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&display=block"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;800&family=Source+Code+Pro:wght@700&display=block"
       rel="stylesheet"
     />
     <style>
@@ -18,133 +17,145 @@
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: #fff;
-        color: #0b1d2e;
-        font-family: "Overpass", sans-serif;
+        background: #0f1517;
+        color: #f2f5f4;
+        font-family: "Noto Sans", sans-serif;
         position: relative;
       }
-      .line {
+      .texture {
         position: absolute;
-        left: 118px;
-        top: 0;
-        bottom: 0;
-        width: 8px;
-        border-radius: 8px;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(68, 90, 87, 0.3) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(68, 90, 87, 0.3) 1px, transparent 1px);
+        background-size: 45px 45px;
+        background-position: -0.5px -0.5px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 80% at 75% 35%, #000 20%, transparent 100%);
+      }
+      .glow {
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        right: -320px;
+        top: -380px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(30, 227, 123, 0.16) 0%,
+          rgba(30, 227, 123, 0.05) 35%,
+          transparent 62%
+        );
+      }
+      .cell {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+      }
+      .o {
+        border: 1.5px solid #2a3735;
+      }
+      .mint {
         background: #1ee37b;
       }
-      .origin {
-        position: absolute;
-        left: 100px;
-        top: 88px;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: #0b1d2e;
-        box-shadow: 0 0 0 8px #fff;
-        display: grid;
-        place-items: center;
+      .teal {
+        background: #14b8a6;
       }
-      .origin i {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: #1ee37b;
-      }
-      .stop {
-        position: absolute;
-        left: 108px;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow:
-          0 0 0 6px #fff,
-          inset 0 0 0 7px #0b1d2e;
+      .grad {
+        background: linear-gradient(135deg, #1ee37b 0%, #14b8a6 100%);
       }
       .content {
         position: absolute;
-        left: 196px;
-        top: 84px;
-        width: 640px;
+        left: 90px;
+        top: 78px;
+        right: 90px;
+        bottom: 78px;
+        display: flex;
+        flex-direction: column;
       }
       .lockup {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 22px;
       }
-      .tile {
-        width: 56px;
-        height: 56px;
-        border-radius: 12px;
-        background: #0b1d2e;
-        display: grid;
-        place-items: center;
+      .lockup img {
+        width: 64px;
+        height: 64px;
       }
-      .tile img {
-        width: 40px;
-        height: 40px;
-      }
-      .name {
-        font-weight: 800;
-        font-size: 24px;
-        letter-spacing: -0.01em;
-        line-height: 1.1;
-      }
-      .name span {
-        display: block;
-        font-weight: 600;
+      .org {
         font-size: 18px;
-        color: #56677a;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        line-height: 1.25;
+        text-transform: uppercase;
       }
-      h1 {
-        margin-top: 56px;
-        font-size: 84px;
-        font-weight: 800;
-        line-height: 0.92;
-        letter-spacing: -0.035em;
+      .org span {
+        display: block;
+        color: #1ee37b;
       }
-      .board {
-        margin-top: 44px;
-        display: inline-flex;
+      .eyebrow {
+        margin-top: auto;
+        display: flex;
         align-items: center;
         gap: 14px;
-        background: #0b1d2e;
-        color: #f2f6f9;
-        border-radius: 999px;
-        padding: 16px 28px 12px;
-        font-size: 24px;
-        font-weight: 800;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #b3bfbc;
       }
-      .board i {
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
+      .eyebrow::before {
+        content: "";
+        width: 6px;
+        height: 1.25em;
         background: #1ee37b;
-        margin-top: -4px;
+        border-radius: 2px;
       }
-      .sticker {
-        position: absolute;
-        right: 28px;
-        top: 96px;
-        width: 360px;
-        rotate: -6deg;
-        filter: drop-shadow(0 18px 24px rgb(11 29 46 / 0.25));
+      h1 {
+        margin-top: 18px;
+        font-size: 104px;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+      .hl {
+        color: #1ee37b;
+        text-shadow: 0 0 48px rgba(30, 227, 123, 0.3);
+      }
+      .link {
+        margin-top: 28px;
+        font-family: "Source Code Pro", monospace;
+        font-weight: 700;
+        font-size: 26px;
+        color: #b3bfbc;
       }
     </style>
   </head>
   <body>
-    <div class="line"></div>
-    <div class="origin"><i></i></div>
-    <div class="stop" style="top: 330px"></div>
-    <div class="stop" style="top: 470px"></div>
-    <img class="sticker" src="../public/brand/hero-home.webp" alt="" />
+    <div class="texture"></div>
+    <div class="glow"></div>
+    <!-- cell field top-right, on 90px modules -->
+    <div class="cell o" style="left: 840px; top: 0"></div>
+    <div class="cell o" style="left: 930px; top: 0"></div>
+    <div class="cell o" style="left: 1020px; top: 0"></div>
+    <div class="cell o" style="left: 1110px; top: 0"></div>
+    <div class="cell o" style="left: 930px; top: 90px"></div>
+    <div class="cell o" style="left: 1020px; top: 90px"></div>
+    <div class="cell o" style="left: 1110px; top: 90px"></div>
+    <div class="cell mint" style="left: 1110px; top: 0"></div>
+    <div class="cell teal" style="left: 1020px; top: 90px"></div>
+    <div class="cell grad" style="left: 1110px; top: 180px"></div>
+    <!-- corner cluster bottom-left -->
+    <div class="cell grad" style="left: 0; top: 540px"></div>
+    <div class="cell o" style="left: 90px; top: 540px"></div>
+    <div class="cell o" style="left: 0; top: 450px"></div>
     <div class="content">
       <div class="lockup">
-        <div class="tile"><img src="../public/brand/mark.png" alt="" /></div>
-        <div class="name">AWS Student Builder Group<span>Muslim Youth University</span></div>
+        <img src="../public/brand/mark.png" alt="" />
+        <div class="org">AWS Student<br />Builder Group<span>MYU</span></div>
       </div>
-      <h1>Learn, build &amp;<br />grow with AWS.</h1>
-      <div class="board"><i></i>Free for every MYU student</div>
+      <div class="eyebrow">Official AWS student community</div>
+      <h1>Learn, build &amp; grow<br />with <span class="hl">AWS.</span></h1>
+      <div class="link">meetup.com/aws-sbg-at-muslim-youth-university</div>
     </div>
   </body>
 </html>

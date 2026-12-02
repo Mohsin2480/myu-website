@@ -17,9 +17,8 @@ export type GridImage = {
 };
 
 /**
- * Photo wall: a masonry of natural aspect ratios (CSS columns, no JS), with a lightbox that
- * works with arrow keys, Esc and swipe. Images lazy-load through next/image with blur
- * placeholders.
+ * Uniform responsive photo grid with a keyboard- and swipe-friendly lightbox.
+ * Images lazy-load through next/image with blur placeholders.
  */
 export function ImageGrid({ images, className }: { images: GridImage[]; className?: string }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -45,29 +44,23 @@ export function ImageGrid({ images, className }: { images: GridImage[]; classNam
 
   return (
     <>
-      <ul className={cn("columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4", className)}>
+      <ul className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4", className)}>
         {images.map((img, i) => (
-          <li key={img.id} className="mb-3 break-inside-avoid sm:mb-4">
+          <li key={img.id}>
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="group relative block w-full overflow-hidden rounded-md bg-concrete text-left"
+              className="group relative block aspect-square w-full overflow-hidden rounded-plate border-[1.5px] border-line-cell bg-surface-1"
             >
               <Image
                 src={img.src}
                 alt={img.alt}
-                width={img.width}
-                height={img.height}
-                sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                fill
+                sizes="(min-width: 1024px) 290px, (min-width: 640px) 33vw, 50vw"
+                className="object-cover transition-transform duration-300 ease-brand group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 placeholder={img.blurDataUrl ? "blur" : "empty"}
                 blurDataURL={img.blurDataUrl || undefined}
               />
-              {img.caption ? (
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-1 bg-[linear-gradient(transparent,rgb(11_29_46/0.85))] px-3 pt-8 pb-3 text-small font-semibold text-white opacity-0 transition-[opacity,transform] duration-[var(--dur)] ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                  {img.caption}
-                </span>
-              ) : null}
               <span className="sr-only">Open larger view</span>
             </button>
           </li>
@@ -105,15 +98,15 @@ export function ImageGrid({ images, className }: { images: GridImage[]; classNam
                   blurDataURL={current.blurDataUrl || undefined}
                 />
               </div>
-              <figcaption className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-                <span className="text-body text-on-navy">{current.caption || "\u00a0"}</span>
-                <span className="t-data text-small text-on-navy-2" aria-live="polite">
-                  {index! + 1} of {count}
+              <figcaption className="flex flex-wrap items-center justify-between gap-4 px-4 py-4">
+                <span className="text-body text-text-1">{current.caption || "\u00a0"}</span>
+                <span className="t-data text-label text-text-3" aria-live="polite">
+                  {index! + 1} / {count}
                 </span>
               </figcaption>
             </figure>
             {count > 1 ? (
-              <div className="flex justify-center gap-3 px-4 pb-5">
+              <div className="flex justify-center gap-3 px-4 pb-4">
                 <LightboxButton label="Previous photo" onClick={() => go(-1)}>
                   <ChevronLeft aria-hidden className="size-6" />
                 </LightboxButton>
@@ -142,7 +135,7 @@ function LightboxButton({
     <button
       type="button"
       onClick={onClick}
-      className="grid size-12 place-items-center rounded-full border-2 border-on-navy text-on-navy transition-colors hover:bg-navy-2"
+      className="grid size-12 place-items-center rounded-pill border-2 border-text-1 text-text-1 hover:bg-surface-2"
     >
       {children}
       <span className="sr-only">{label}</span>

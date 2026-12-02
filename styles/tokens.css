@@ -1,124 +1,87 @@
 /*
- * AWS Student Builder Group MYU: website design tokens ("Builder Line").
- * Documented in docs/WEBSITE-DESIGN.md. This file is the only place colours, type, radii,
- * shadows and motion are defined. Tailwind's default palette, sizes, radii and shadows are
- * reset so components can only use these values.
- *
- * World: a transit line. A student's route into the cloud is drawn as a line with stations;
- * signage typography (Overpass), white platforms, navy sign panels, the logo's mint as the line.
+ * AWS Student Builder Group MYU: design tokens (from docs/ASBG-MYU-Design-Language.md v2.1).
+ * This is the ONLY place colours, type, radii, shadows and spacing modules are defined.
+ * Tailwind's default palette, radii, shadows and font sizes are reset so pages can only
+ * use brand values. Change a value here and every page, the admin panel and error pages follow.
  */
 
 @theme {
-  /* ---------- colour ---------- */
+  /* ---------- colour (Part 2.1). Dark theme only. ---------- */
   --color-*: initial;
+  --color-bg: #0f1517; /* default background */
+  --color-bg-deep: #0a0f10; /* flagship sections only */
+  --color-surface-1: #151d1f; /* cards, highlighted rows */
+  --color-surface-2: #1b2527; /* cards on cards */
+  --color-line-cell: #2a3735; /* cell outlines, card borders (decorative) */
+  --color-line-divider: #44524f; /* hairlines, input borders */
+  --color-text-1: #f2f5f4; /* headlines, key information */
+  --color-text-2: #b3bfbc; /* body, taglines, eyebrows */
+  --color-text-3: #8c9a97; /* labels, fine print */
+  --color-mint: #1ee37b; /* the signal: one payoff phrase, icons, primary actions */
+  --color-mint-600: #19c26a; /* large fills and hover on mint */
+  --color-teal: #14b8a6; /* secondary cell fill, never text */
+  --color-ink: #0a0f10; /* the only text colour allowed on mint */
+  --color-white: #ffffff; /* partner logo plates and sticker art only */
 
-  /* grounds */
-  --color-ground: #ffffff; /* platform white: the page */
-  --color-concrete: #eff2f1; /* alternate sections, sidebars, inputs on white */
-  --color-panel: #ffffff; /* raised surfaces: dialogs, form panels, admin cards */
-  --color-panel-2: #f6f8f7; /* nested surfaces */
-  --color-rule: #d8dfdc; /* hairlines between items (decorative) */
-  --color-rule-strong: #7f8c88; /* control borders: 3.4:1 on white (WCAG 1.4.11) */
+  /* ---------- type (Part 3) ---------- */
+  --font-sans: var(--font-noto-sans), "Noto Sans", system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", ui-monospace, monospace;
 
-  /* ink (text on white). Contrast on #fff: ink 17.1, ink-2 9.2, ink-3 5.8 (5.2 on concrete) */
-  --color-ink: #0b1d2e;
-  --color-ink-2: #384a5a;
-  --color-ink-3: #56677a;
-
-  /* navy sign panels (dark sections) and text on them */
-  --color-navy: #0b1d2e;
-  --color-navy-2: #14304a;
-  --color-navy-line: #29455f;
-  --color-on-navy: #f2f6f9; /* 15.7 on navy */
-  --color-on-navy-2: #b6c5d2; /* 9.7 on navy */
-
-  /* the line: logo mint. A fill on white (ink text on it: 10.0); text and strokes on navy (10.0) */
-  --color-mint: #1ee37b;
-  --color-mint-press: #18c86b;
-  --color-mint-ink: #0a7a45; /* mint for text and icons on white: 5.4 */
-  --color-mint-wash: #dcf9e9; /* tint behind success states */
-
-  /* track colours: only to tell certification tracks and event categories apart */
-  --color-amber: #ffb020; /* ink on amber 9.3 */
-  --color-blue: #2f6fe4; /* white on blue 4.7 */
-  --color-amber-wash: #fff3d6;
-
-  --color-white: #ffffff;
-
-  /* ---------- type ---------- */
-  --font-sans: var(--font-overpass), "Overpass", ui-sans-serif, system-ui, sans-serif;
-
-  /* Fluid from 360 px to 1280 px. Steps follow a ~1.333 ratio at the top end. */
+  /* Web scale keeps the poster ratios (each level ~1.6x+ the next), fluid from 360px to 1280px. */
   --text-*: initial;
-  --text-display: clamp(3rem, 1.43rem + 6.96vw, 6rem); /* 48 → 96 */
-  --text-display--line-height: 0.92;
-  --text-display--letter-spacing: -0.035em;
+  --text-display: clamp(3rem, 1.83rem + 5.2vw, 6rem); /* 48 → 96 px */
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 800;
-  --text-title: clamp(2.5rem, 1.78rem + 3.2vw, 4.5rem); /* 40 → 72 */
-  --text-title--line-height: 0.98;
-  --text-title--letter-spacing: -0.03em;
-  --text-title--font-weight: 800;
-  --text-heading: clamp(1.875rem, 1.42rem + 2vw, 3rem); /* 30 → 48 */
-  --text-heading--line-height: 1.04;
-  --text-heading--letter-spacing: -0.025em;
-  --text-heading--font-weight: 800;
-  --text-subheading: clamp(1.25rem, 1.12rem + 0.56vw, 1.625rem); /* 20 → 26 */
+  --text-title: clamp(2.25rem, 1.66rem + 2.6vw, 4rem); /* 36 → 64 px */
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 700;
+  --text-heading: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem); /* 26 → 40 px */
+  --text-heading--line-height: 1.12;
+  --text-heading--letter-spacing: -0.01em;
+  --text-heading--font-weight: 700;
+  --text-subheading: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20 → 24 px: card titles */
   --text-subheading--line-height: 1.2;
-  --text-subheading--letter-spacing: -0.01em;
   --text-subheading--font-weight: 700;
-  --text-lead: clamp(1.125rem, 1.03rem + 0.42vw, 1.375rem); /* 18 → 22 */
-  --text-lead--line-height: 1.5;
-  --text-body: clamp(1.0625rem, 1.05rem + 0.07vw, 1.125rem); /* 17 → 18 */
-  --text-body--line-height: 1.6;
-  --text-small: 0.9375rem; /* 15 */
-  --text-small--line-height: 1.5;
-  --text-label: 0.8125rem; /* 13: the floor for any text */
-  --text-label--line-height: 1.35;
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); /* 17 → 18 px */
+  --text-body--line-height: 1.4;
+  --text-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* 13 → 14 px: labels, eyebrows, data keys */
+  --text-label--line-height: 1.3;
+
+  --text-shadow-glow: 0 0 48px rgb(30 227 123 / 0.3); /* mint payoff phrase */
 
   /* ---------- shape ---------- */
   --radius-*: initial;
-  --radius-xs: 3px; /* tiny marks */
-  --radius-sm: 8px; /* inputs, chips, thumbnails */
-  --radius-md: 14px; /* panels, images */
-  --radius-lg: 24px; /* sign panels, hero frames */
-  --radius-full: 9999px; /* buttons, stations, line ends */
+  --radius-tag: 6px; /* tags, buttons, inputs */
+  --radius-bar: 2px; /* eyebrow bar */
+  --radius-plate: 10px; /* logo plates, thumbnails */
+  --radius-tile: 18px; /* cards, tiles, dialogs */
+  --radius-pill: 9999px; /* pills, outline buttons, check circles */
 
   --shadow-*: initial;
-  /* Stickers sit on the page: real offset and soft blur, never a zero-offset halo. */
-  --shadow-sticker: 0 1px 1px rgb(11 29 46 / 0.08), 0 14px 28px -10px rgb(11 29 46 / 0.35);
-  --shadow-pop: 0 2px 6px rgb(11 29 46 / 0.08), 0 24px 48px -16px rgb(11 29 46 / 0.3);
+  --shadow-glow: 0 0 60px rgb(30 227 123 / 0.18); /* featured card only */
 
   /* ---------- layout ---------- */
-  --container-content: 77.5rem; /* 1240 px */
-  --container-prose: 40rem; /* ~68 characters */
+  --container-content: 75rem; /* 1200 px max content width */
+  --container-prose: 42rem;
 
   /* ---------- motion ---------- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* exponential ease-out: arrivals */
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* line drawing */
-  --animate-arrive: arrive 700ms var(--ease-out) both;
-
-  @keyframes arrive {
-    from {
-      opacity: 0;
-      transform: translateY(0.4em);
-    }
-  }
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :root {
-  /* the rail: where the line runs on line pages */
-  --rail: 1.5rem;
-  --line-w: 4px;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section: clamp(4.5rem, 3rem + 7vw, 9rem);
-  --dur-fast: 140ms;
-  --dur: 240ms;
-  --focus: var(--color-ink);
-  color-scheme: light;
+  /* One grid module: cells, section rhythm and the background texture (half a module) derive from it. */
+  --m: 2rem; /* 32 px on mobile */
+  --texture: rgb(68 90 87 / 0.3);
+  --grad: linear-gradient(135deg, #1ee37b 0%, #14b8a6 100%);
+  --glow-bg: radial-gradient(circle, rgb(30 227 123 / 0.16) 0%, rgb(30 227 123 / 0.05) 35%, transparent 62%);
+  --marquee-duration: 40s;
+  color-scheme: dark;
 }
 
 @media (min-width: 768px) {
   :root {
-    --rail: 6rem;
+    --m: 4rem; /* 64 px on tablet and desktop */
   }
 }

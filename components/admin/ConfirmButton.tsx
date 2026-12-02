@@ -37,7 +37,7 @@ export function ConfirmButton({
       </Button>
       <Modal open={open} onClose={() => setOpen(false)} title={title}>
         <div className="flex flex-col gap-6">
-          <div className="text-body text-ink-2">{body}</div>
+          <div className="text-body text-text-2">{body}</div>
           <div className="flex flex-wrap justify-end gap-3">
             <Button variant="ghost" onClick={() => setOpen(false)}>
               Cancel

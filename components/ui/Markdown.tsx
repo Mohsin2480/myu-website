@@ -8,7 +8,7 @@ import remarkGfm from "remark-gfm";
  */
 export function Markdown({ children }: { children: string }) {
   return (
-    <div className="prose-line">
+    <div className="prose-brand">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         disallowedElements={["img"]}

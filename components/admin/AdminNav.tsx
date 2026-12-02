@@ -47,25 +47,25 @@ export function AdminNavView({ logo, logoutSlot, pathname }: Props & { pathname:
             href={href}
             aria-current={active(href) ? "page" : undefined}
             className={cn(
-              "flex min-h-11 items-center gap-3 rounded-sm px-3 text-body font-semibold transition-colors",
+              "flex min-h-11 items-center gap-3 rounded-tag px-3 text-body font-semibold transition-colors",
               active(href)
-                ? "bg-panel font-bold text-ink shadow-[0_1px_2px_rgb(11_29_46/0.1)]"
-                : "text-ink-2 hover:bg-panel/70 hover:text-ink",
+                ? "bg-surface-2 text-text-1 shadow-[inset_3px_0_0_var(--color-mint)]"
+                : "text-text-2 hover:bg-surface-1 hover:text-text-1",
             )}
           >
-            <Icon aria-hidden className={cn("size-5", active(href) ? "text-mint-ink" : "text-ink-3")} />
+            <Icon aria-hidden className={cn("size-5", active(href) ? "text-mint" : "text-text-3")} />
             {label}
           </Link>
         </li>
       ))}
-      <li className="mt-4 border-t border-rule pt-4">
+      <li className="mt-4 border-t-[1.5px] border-line-cell pt-4">
         <a
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-body text-ink-2 hover:text-ink"
+          className="flex min-h-11 items-center gap-3 rounded-tag px-3 text-body text-text-2 hover:text-text-1"
         >
-          <ExternalLink aria-hidden className="size-5 text-ink-3" />
+          <ExternalLink aria-hidden className="size-5 text-text-3" />
           View live site<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </li>
@@ -76,8 +76,8 @@ export function AdminNavView({ logo, logoutSlot, pathname }: Props & { pathname:
   return (
     <>
       {/* mobile top bar */}
-      <div className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-rule bg-concrete px-4 lg:hidden">
-        <Link href="/admin" className="rounded-sm">
+      <div className="sticky top-0 z-40 flex h-16 items-center justify-between border-b-[1.5px] border-line-cell bg-bg-deep px-4 lg:hidden">
+        <Link href="/admin" className="rounded-tag">
           {logo}
         </Link>
         <button
@@ -85,7 +85,7 @@ export function AdminNavView({ logo, logoutSlot, pathname }: Props & { pathname:
           aria-expanded={open}
           aria-controls="admin-mobile-nav"
           onClick={() => setOpenOn(open ? null : pathname)}
-          className="grid size-11 place-items-center rounded-sm text-ink"
+          className="grid size-11 place-items-center rounded-tag text-text-1"
         >
           {open ? <X aria-hidden className="size-6" /> : <Menu aria-hidden className="size-6" />}
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -95,14 +95,14 @@ export function AdminNavView({ logo, logoutSlot, pathname }: Props & { pathname:
         id="admin-mobile-nav"
         aria-label="Admin"
         hidden={!open}
-        className="border-b border-rule bg-concrete p-4 lg:hidden"
+        className="border-b-[1.5px] border-line-cell bg-bg-deep p-4 lg:hidden"
       >
         {links}
       </nav>
 
       {/* desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-72 flex-none flex-col gap-8 border-r border-rule bg-concrete p-5 lg:flex">
-        <Link href="/admin" className="rounded-sm">
+      <aside className="sticky top-0 hidden h-dvh w-64 flex-none flex-col gap-8 border-r-[1.5px] border-line-cell bg-bg-deep p-5 lg:flex">
+        <Link href="/admin" className="rounded-tag">
           {logo}
         </Link>
         <nav aria-label="Admin">{links}</nav>

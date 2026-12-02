@@ -17,7 +17,7 @@ import { ConfirmButton } from "./ConfirmButton";
 import { useAction } from "./useAction";
 
 const iconBtn =
-  "grid size-10 place-items-center rounded-sm border border-rule text-ink hover:bg-panel-2 disabled:opacity-40";
+  "grid size-10 place-items-center rounded-tag border-[1.5px] border-line-cell text-text-1 hover:bg-surface-2 disabled:opacity-40";
 
 export function TeamList({ groups }: { groups: Array<{ id: string; name: string; members: TeamMember[] }> }) {
   const { pending, run } = useAction();
@@ -26,18 +26,18 @@ export function TeamList({ groups }: { groups: Array<{ id: string; name: string;
     <div className="flex flex-col gap-10">
       {groups.map((g) => (
         <section key={g.id} aria-labelledby={`g-${g.id}`}>
-          <h2 id={`g-${g.id}`} className="mb-4 border-b border-rule-strong pb-2 t-label text-ink-2">
-            {g.name} <span className="t-data text-ink-3">{g.members.length}</span>
+          <h2 id={`g-${g.id}`} className="mb-4 border-b-[1.5px] border-line-divider pb-2 t-label text-text-2">
+            {g.name} <span className="t-data text-text-3">{g.members.length}</span>
           </h2>
           {g.members.length === 0 ? (
-            <p className="text-body text-ink-3">Nobody in this group yet.</p>
+            <p className="text-body text-text-3">Nobody in this group yet.</p>
           ) : (
             <ul className="flex flex-col gap-3">
               {g.members.map((m, i) => (
                 <li key={m.id}>
                   <Card className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
                     <div className="flex min-w-0 flex-1 items-center gap-4">
-                      <div className="relative size-14 flex-none overflow-hidden rounded-md border border-rule bg-concrete">
+                      <div className="relative size-14 flex-none overflow-hidden rounded-plate border-[1.5px] border-line-cell bg-bg-deep">
                         {m.photoUrl ? (
                           <Image src={m.photoUrl} alt="" fill sizes="56px" className="object-cover" />
                         ) : (
@@ -55,7 +55,7 @@ export function TeamList({ groups }: { groups: Array<{ id: string; name: string;
                           {m.isSample ? <Badge variant="tag">Sample</Badge> : null}
                           {!m.isVisible ? <Badge>Hidden</Badge> : null}
                         </div>
-                        <p className="truncate text-label text-ink-2">{m.role}</p>
+                        <p className="truncate text-label text-text-2">{m.role}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -94,7 +94,8 @@ export function TeamList({ groups }: { groups: Array<{ id: string; name: string;
                         title="Delete this team member?"
                         body={
                           <>
-                            <strong className="text-ink">{m.name}</strong> will be removed from the Team page.
+                            <strong className="text-text-1">{m.name}</strong> will be removed from the Team
+                            page.
                           </>
                         }
                         pending={pending}

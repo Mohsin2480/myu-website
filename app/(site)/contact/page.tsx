@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Mail, Phone } from "lucide-react";
 import contactArt from "@/public/brand/contact.webp";
 import { getSettings } from "@/lib/data";
 import { displayPhone, telHref } from "@/lib/format";
-import { PageHero } from "@/components/sections/PageHero";
-import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ButtonLink } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { CornerCluster } from "@/components/ui/Cells";
 import { Container } from "@/components/ui/Container";
 import { MeetupIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { Sticker } from "@/components/ui/Sticker";
+import { Section } from "@/components/ui/Section";
+import { Eyebrow, Hl, SectionHeading } from "@/components/ui/SectionHeading";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ContactForm } from "./ContactForm";
 
 const description =
@@ -25,57 +29,42 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero
-        id="contact-title"
-        station="Contact"
-        title="Contact us"
-        lead="Questions about events, membership, partnerships or speaking at MYU? Write, call or message us on WhatsApp."
-        aside={
-          <Sticker
-            src={contactArt}
-            alt="Sticker of an open envelope with a CONTACT letter and a retro blue telephone"
-            tilt={-4}
-            sizes="(min-width: 1024px) 32vw, 70vw"
-            priority
-            entrance
-            className="mx-auto w-full max-w-[20rem] lg:max-w-[24rem]"
-          />
-        }
-      />
-
-      <Container className="pb-[var(--section)]">
-        <div className="grid gap-14 pl-[var(--rail)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <section aria-labelledby="direct-title" className="flex flex-col gap-10">
-            <div className="flex flex-col gap-2 border-t-4 border-ink pt-4">
-              <h2 id="direct-title" className="text-subheading">
-                Direct lines
-              </h2>
-              <p className="text-body text-ink-2">Tap to email or call.</p>
-            </div>
-            <dl className="flex flex-col gap-8">
-              <div className="flex flex-col gap-1">
-                <dt className="text-small font-bold text-ink-3">Email</dt>
-                <dd>
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="text-subheading font-extrabold break-words text-ink underline decoration-mint-ink decoration-[3px] underline-offset-[0.22em] transition-colors hover:decoration-ink"
-                  >
-                    {contact.email}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-small font-bold text-ink-3">Phone</dt>
-                <dd>
-                  <a
-                    href={telHref(contact.phone)}
-                    className="t-data text-subheading font-extrabold text-ink underline decoration-mint-ink decoration-[3px] underline-offset-[0.22em] transition-colors hover:decoration-ink"
-                  >
-                    {displayPhone(contact.phone)}
-                  </a>
-                </dd>
-              </div>
-            </dl>
+      <section aria-labelledby="contact-title" className="relative isolate overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10 texture [--tx:75%] [--ty:40%]" />
+        <div aria-hidden className="absolute -top-48 -right-64 -z-10 size-[44rem] max-w-none glow-bg" />
+        <CornerCluster className="-z-10" />
+        <Container className="grid items-center gap-10 py-[calc(var(--m)*1.5)] md:grid-cols-[1.2fr_1fr]">
+          <div className="flex flex-col gap-6">
+            <Eyebrow>Contact us</Eyebrow>
+            <h1 id="contact-title" className="text-display">
+              Say <Hl>hello.</Hl>
+            </h1>
+            <p className="max-w-xl text-body text-text-2">
+              Questions about events, membership, partnerships or speaking at MYU? Reach us by email, phone or
+              WhatsApp, or send a message below.
+            </p>
+            <ul className="flex flex-col gap-2">
+              <li>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="inline-flex min-h-11 items-center gap-3 t-data text-body break-all text-text-1 hover:underline hover:decoration-mint"
+                >
+                  <Mail aria-hidden className="size-5 flex-none text-mint" />
+                  <span className="sr-only">Email: </span>
+                  {contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={telHref(contact.phone)}
+                  className="inline-flex min-h-11 items-center gap-3 t-data text-body text-text-1 hover:underline hover:decoration-mint"
+                >
+                  <Phone aria-hidden className="size-5 flex-none text-mint" />
+                  <span className="sr-only">Phone: </span>
+                  {displayPhone(contact.phone)}
+                </a>
+              </li>
+            </ul>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={links.whatsapp} iconLeft={<WhatsAppIcon className="size-5" />}>
                 WhatsApp Community
@@ -88,23 +77,45 @@ export default async function ContactPage() {
                 Meetup
               </ButtonLink>
             </div>
+          </div>
+          <div className="mx-auto w-full max-w-sm md:max-w-md">
+            <Image
+              src={contactArt}
+              alt="Illustration of an open envelope with a CONTACT letter and a retro blue telephone"
+              sizes="(min-width: 768px) 40vw, 80vw"
+              className="h-auto w-full drop-shadow-[0_24px_48px_rgb(10_15_16/0.6)]"
+              loading="eager"
+              fetchPriority="high"
+              placeholder="blur"
+            />
+          </div>
+        </Container>
+      </section>
+
+      <Section tone="deep" labelledBy="form-title">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.5fr]">
+          <div className="flex flex-col gap-8">
+            <SectionHeading
+              id="form-title"
+              eyebrow="Message"
+              size="heading"
+              title={
+                <>
+                  Send us a <Hl>message</Hl>
+                </>
+              }
+              description="All fields are required. We'll reply to the email address you give us."
+            />
             <div className="flex flex-col gap-3">
-              <h3 className="text-small font-bold text-ink-3">Follow</h3>
+              <h3 className="t-label text-text-3">Follow us</h3>
               <SocialLinks links={links} />
             </div>
-          </section>
-
-          <section aria-labelledby="form-title" className="rounded-lg bg-concrete p-6 md:p-10">
-            <h2 id="form-title" className="text-heading">
-              Send a message
-            </h2>
-            <p className="mt-3 mb-8 text-body text-ink-2">
-              All fields are required. We reply to the email address you give us.
-            </p>
+          </div>
+          <Card className="p-6 md:p-8">
             <ContactForm />
-          </section>
+          </Card>
         </div>
-      </Container>
+      </Section>
     </>
   );
 }

@@ -32,7 +32,7 @@ export default async function DashboardPage() {
     {
       label: "Events",
       value: events.length,
-      sub: `${upcoming.length} upcoming, ${drafts} drafts`,
+      sub: `${upcoming.length} upcoming · ${drafts} drafts`,
       href: "/admin/events",
       Icon: CalendarDays,
     },
@@ -95,11 +95,11 @@ export default async function DashboardPage() {
             <Card interactive className="h-full p-5">
               <Link href={href} className="flex h-full flex-col gap-3 after:absolute after:inset-0">
                 <span className="flex items-center justify-between">
-                  <span className="t-label text-ink-2">{label}</span>
-                  <Icon aria-hidden className="size-5 text-mint-ink" />
+                  <span className="t-label text-text-2">{label}</span>
+                  <Icon aria-hidden className="size-5 text-mint" />
                 </span>
-                <span className="text-title text-ink">{value}</span>
-                <span className="text-label text-ink-3">{sub}</span>
+                <span className="text-title text-text-1">{value}</span>
+                <span className="text-label text-text-3">{sub}</span>
               </Link>
             </Card>
           </li>
@@ -108,9 +108,9 @@ export default async function DashboardPage() {
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <Card className="p-6">
-          <h2 className="mb-4 text-lead font-extrabold text-ink">Next events</h2>
+          <h2 className="mb-4 t-label text-text-3">Next events</h2>
           {upcoming.length ? (
-            <ul className="flex flex-col divide-y divide-rule">
+            <ul className="flex flex-col divide-y-[1.5px] divide-line-cell">
               {upcoming.slice(0, 4).map((e) => (
                 <li key={e.id} className="flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
@@ -120,36 +120,36 @@ export default async function DashboardPage() {
                     >
                       {e.title}
                     </Link>
-                    <span className="t-data text-label text-ink-3">{formatDate(e.startDateTime)}</span>
+                    <span className="t-data text-label text-text-3">{formatDate(e.startDateTime)}</span>
                   </div>
-                  <ArrowRight aria-hidden className="size-4 flex-none text-ink-3" />
+                  <ArrowRight aria-hidden className="size-4 flex-none text-text-3" />
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-body text-ink-2">No upcoming published events.</p>
+            <p className="text-body text-text-2">No upcoming published events.</p>
           )}
         </Card>
         <Card className="p-6">
-          <h2 className="mb-4 text-lead font-extrabold text-ink">Latest messages</h2>
+          <h2 className="mb-4 t-label text-text-3">Latest messages</h2>
           {messages.length ? (
-            <ul className="flex flex-col divide-y divide-rule">
+            <ul className="flex flex-col divide-y-[1.5px] divide-line-cell">
               {messages.slice(0, 4).map((m) => (
                 <li key={m.id} className="flex items-center gap-3 py-3">
                   {!m.isRead ? (
-                    <span aria-label="Unread" className="size-2 flex-none rounded-xs bg-mint" />
+                    <span aria-label="Unread" className="size-2 flex-none rounded-bar bg-mint" />
                   ) : null}
                   <div className="min-w-0">
                     <p className="truncate font-semibold">{m.subject}</p>
-                    <p className="truncate text-label text-ink-3">
-                      {m.name}, {formatDate(m.createdAt)}
+                    <p className="truncate text-label text-text-3">
+                      {m.name} · {formatDate(m.createdAt)}
                     </p>
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-body text-ink-2">No messages yet.</p>
+            <p className="text-body text-text-2">No messages yet.</p>
           )}
           <div className="mt-4">
             <ButtonLink href="/admin/messages" variant="ghost" size="sm" icon="arrow">

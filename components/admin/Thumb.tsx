@@ -19,7 +19,7 @@ export function Thumb({
   return (
     <div
       className={cn(
-        "relative aspect-square overflow-hidden rounded-md border border-rule bg-panel-2",
+        "relative aspect-square overflow-hidden rounded-plate border-[1.5px] border-line-cell bg-surface-2",
         className,
       )}
     >
@@ -28,7 +28,7 @@ export function Thumb({
         <button
           type="button"
           onClick={onRemove}
-          className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-sm bg-ground/90 text-ink hover:bg-ground"
+          className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-tag bg-bg/90 text-text-1 hover:bg-bg"
         >
           <X aria-hidden className="size-4" />
           <span className="sr-only">{removeLabel}</span>

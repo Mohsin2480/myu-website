@@ -41,7 +41,7 @@ export function MessagesList({ messages }: { messages: ContactMessage[] }) {
         ]}
       />
       {shown.length === 0 ? (
-        <Card className="p-8 text-body text-ink-2">
+        <Card className="p-8 text-body text-text-2">
           {messages.length ? "No unread messages." : "No messages yet. Contact form submissions appear here."}
         </Card>
       ) : (
@@ -60,21 +60,24 @@ export function MessagesList({ messages }: { messages: ContactMessage[] }) {
                       if (!m.isRead && !expanded)
                         run(() => setMessageReadAction(m.id, true), { quiet: true });
                     }}
-                    className="flex w-full flex-col gap-1 p-4 text-left hover:bg-panel-2 md:flex-row md:items-center md:gap-4 md:p-5"
+                    className="flex w-full flex-col gap-1 p-4 text-left hover:bg-surface-2 md:flex-row md:items-center md:gap-4 md:p-5"
                   >
                     <span className="flex min-w-0 flex-1 items-center gap-3">
                       {!m.isRead ? <Badge variant="tag">New</Badge> : null}
                       <span className="truncate text-body font-semibold">{m.subject}</span>
                     </span>
-                    <span className="text-label text-ink-2">{m.name}</span>
-                    <span className="t-data text-label text-ink-3">
-                      {formatDate(m.createdAt)} at {time(m.createdAt)}
+                    <span className="text-label text-text-2">{m.name}</span>
+                    <span className="t-data text-label text-text-3">
+                      {formatDate(m.createdAt)} · {time(m.createdAt)}
                     </span>
                   </button>
                   {expanded ? (
-                    <div id={`msg-${m.id}`} className="flex flex-col gap-4 border-t border-rule p-4 md:p-5">
-                      <p className="t-data text-label break-all text-ink-2">{m.email}</p>
-                      <p className="text-body whitespace-pre-wrap text-ink">{m.message}</p>
+                    <div
+                      id={`msg-${m.id}`}
+                      className="flex flex-col gap-4 border-t-[1.5px] border-line-cell p-4 md:p-5"
+                    >
+                      <p className="t-data text-label break-all text-text-2">{m.email}</p>
+                      <p className="text-body whitespace-pre-wrap text-text-1">{m.message}</p>
                       <div className="flex flex-wrap gap-2">
                         <a
                           href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`}
