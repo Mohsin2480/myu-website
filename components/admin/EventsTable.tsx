@@ -43,7 +43,7 @@ export function EventsTable({ events, pastIds }: { events: EventRecord[]; pastId
           label="Search events"
           srLabel
           type="search"
-          placeholder="Search events"
+          placeholder="Search events…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="md:w-72"

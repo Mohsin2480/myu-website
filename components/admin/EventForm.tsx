@@ -15,6 +15,7 @@ import { Markdown } from "@/components/ui/Markdown";
 import { ImageUploader } from "./ImageUploader";
 import { Thumb } from "./Thumb";
 import { useAction } from "./useAction";
+import { useUnsavedChanges } from "./useUnsavedChanges";
 
 type FormState = Omit<EventInput, "startDateTime" | "endDateTime"> & { start: string; end: string };
 
@@ -61,7 +62,10 @@ export function EventForm({
   categories: string[];
 }) {
   const router = useRouter();
-  const [f, setF] = useState<FormState>(() => toForm(event));
+  const [initial] = useState<FormState>(() => toForm(event));
+  const [f, setF] = useState<FormState>(initial);
+  const [saved, setSaved] = useState(false);
+  useUnsavedChanges(!saved && JSON.stringify(f) !== JSON.stringify(initial));
   const [slugTouched, setSlugTouched] = useState(Boolean(event));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [descTab, setDescTab] = useState("write");
@@ -75,7 +79,10 @@ export function EventForm({
     const { start, end, ...rest } = f;
     const payload = { ...rest, startDateTime: fromLocalInput(start), endDateTime: fromLocalInput(end) };
     const res = await run(() => saveEventAction(event?.id ?? null, payload), {
-      onSuccess: () => router.push("/admin/events"),
+      onSuccess: () => {
+        setSaved(true);
+        router.push("/admin/events");
+      },
     });
     setErrors(!res.ok && res.errors ? res.errors : {});
     if (!res.ok) window.scrollTo({ top: 0, behavior: "smooth" });

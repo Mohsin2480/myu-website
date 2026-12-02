@@ -8,7 +8,7 @@ import { cn } from "@/lib/format";
  */
 export function Lockup({ className, size = "md" }: { className?: string; size?: "md" | "lg" }) {
   return (
-    <span className={cn("inline-flex items-center gap-3", className)}>
+    <span translate="no" className={cn("inline-flex items-center gap-3", className)}>
       <Image
         src={mark}
         alt=""

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getEventBuckets, getSettings } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
 import { Hl, SectionHeading } from "@/components/ui/SectionHeading";
-import { EventsBrowser } from "./EventsBrowser";
+import { Suspense } from "react";
+import { EventsBrowser, EventsBrowserFromUrl } from "./EventsBrowser";
 
 const description =
   "Upcoming and past AWS Student Builder Group MYU events: hands-on workshops, certification bootcamps, hackathons and meetups.";
@@ -33,7 +34,18 @@ export default async function EventsPage() {
         />
       </Section>
       <Section className="pt-0!">
-        <EventsBrowser upcoming={upcoming} past={past} whatsapp={links.whatsapp} meetup={links.meetup} />
+        <Suspense
+          fallback={
+            <EventsBrowser upcoming={upcoming} past={past} whatsapp={links.whatsapp} meetup={links.meetup} />
+          }
+        >
+          <EventsBrowserFromUrl
+            upcoming={upcoming}
+            past={past}
+            whatsapp={links.whatsapp}
+            meetup={links.meetup}
+          />
+        </Suspense>
       </Section>
     </>
   );

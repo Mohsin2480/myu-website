@@ -14,7 +14,10 @@ export function ContactForm() {
 
   useEffect(() => {
     if (state.status === "success") formRef.current?.reset();
-    if (state.status !== "idle") statusRef.current?.focus();
+    // Errors: move focus to the first invalid field; otherwise to the status message.
+    const firstInvalid = formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]");
+    if (state.status === "error" && firstInvalid) firstInvalid.focus();
+    else if (state.status !== "idle") statusRef.current?.focus();
   }, [state]);
 
   const e = state.errors ?? {};
@@ -42,6 +45,7 @@ export function ContactForm() {
           name="email"
           type="email"
           autoComplete="email"
+          spellCheck={false}
           required
           maxLength={120}
           defaultValue={v.email}
@@ -51,6 +55,7 @@ export function ContactForm() {
       <Input
         label="Subject"
         name="subject"
+        autoComplete="off"
         required
         maxLength={140}
         defaultValue={v.subject}

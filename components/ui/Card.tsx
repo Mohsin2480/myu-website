@@ -1,7 +1,7 @@
 import type { ElementType, ReactNode } from "react";
 import { cn } from "@/lib/format";
 
-/** surface-1 tile, 18 px radius, 1.5 px cell-line border. `featured` adds the mint card glow. */
+/** surface-1 tile, 18 px radius, 1.5 px cell-line border. `featured` tints the border mint (the card glow is reserved for QR cards). */
 export function Card({
   as: Tag = "div",
   featured,
@@ -19,7 +19,7 @@ export function Card({
     <Tag
       className={cn(
         "relative rounded-tile border-[1.5px] border-line-cell bg-surface-1",
-        featured && "border-mint/60 shadow-glow",
+        featured && "border-mint/60",
         interactive &&
           "transition-colors duration-150 ease-brand focus-within:border-line-divider hover:border-line-divider",
         className,

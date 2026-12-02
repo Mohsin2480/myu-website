@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CalendarPlus } from "lucide-react";
 import { getPublishedEventBySlug, getPublishedEvents } from "@/lib/data";
-import { formatDate, formatTimeRange, isoDate, modeLabel, venueText } from "@/lib/format";
+import { cn, formatDate, formatTimeRange, isoDate, modeLabel, venueText } from "@/lib/format";
 import { getSiteUrl, siteConfig } from "@/lib/siteConfig";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -56,6 +56,7 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
   if (!event) notFound();
 
   const url = `${getSiteUrl()}/events/${event.slug}`;
+  const hasMain = Boolean(event.description) || event.galleryImageUrls.length > 0;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -89,9 +90,12 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
         <div aria-hidden className="absolute inset-0 -z-10 texture" />
         <Container className="grid gap-10 py-[calc(var(--m)*1.25)] lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div className="flex flex-col gap-6">
-            <Eyebrow>
-              {event.category} · {modeLabel[event.mode]}
-            </Eyebrow>
+            <div className="flex flex-wrap items-center gap-3">
+              <Eyebrow>
+                {event.category} · {modeLabel[event.mode]}
+              </Eyebrow>
+              {event.isPast ? <Badge>This event has ended</Badge> : null}
+            </div>
             <h1 className="text-title text-balance">{event.title}</h1>
             <p className="max-w-xl text-body text-text-2">{event.shortDescription}</p>
             <MetaStrip
@@ -139,10 +143,12 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
         </Container>
       </header>
 
-      {event.registrationUrl ? <CtaBar href={event.registrationUrl} action="Register now" /> : null}
+      {event.registrationUrl && !event.isPast ? (
+        <CtaBar href={event.registrationUrl} action="Register now" />
+      ) : null}
 
-      <Container className="grid gap-12 section-y lg:grid-cols-[1.6fr_1fr]">
-        <div className="flex flex-col gap-10">
+      <Container className={cn("grid gap-12 section-y", hasMain && "lg:grid-cols-[1.6fr_1fr]")}>
+        <div className={cn("flex flex-col gap-10", !hasMain && "hidden")}>
           {event.description ? (
             <section aria-labelledby="about-title" className="flex flex-col gap-4">
               <h2 id="about-title" className="text-heading">
@@ -170,7 +176,7 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
           ) : null}
         </div>
 
-        <aside className="flex flex-col gap-6">
+        <aside className={hasMain ? "flex flex-col gap-6" : "grid gap-6 md:grid-cols-2 lg:max-w-4xl"}>
           {event.speakers.length ? (
             <Card className="p-6">
               <h2 className="mb-4 t-label text-text-3">Speakers</h2>

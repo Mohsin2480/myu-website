@@ -54,7 +54,7 @@ export function Modal({
       {open ? (
         <div
           className={cn(
-            "relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-auto rounded-tile border-[1.5px] border-line-cell bg-surface-1",
+            "relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-auto overscroll-contain rounded-tile border-[1.5px] border-line-cell bg-surface-1",
             size === "full" ? "h-full bg-bg-deep" : "p-6",
             className,
           )}

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Checkbox, FormStatus, Input, Textarea } from "@/components/ui/form";
 import { useAction } from "./useAction";
+import { useUnsavedChanges } from "./useUnsavedChanges";
 
 function move<T>(list: T[], i: number, d: -1 | 1) {
   const j = i + d;
@@ -54,6 +55,8 @@ export function SettingsForm({
   albumCounts: Record<string, number>;
 }) {
   const [s, setS] = useState(settings);
+  const [savedSnapshot, setSavedSnapshot] = useState(() => JSON.stringify(settings));
+  useUnsavedChanges(JSON.stringify(s) !== savedSnapshot);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [newAlbum, setNewAlbum] = useState("");
   const { pending, run } = useAction();
@@ -63,7 +66,9 @@ export function SettingsForm({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const res = await run(() => saveSettingsAction(s));
+    const res = await run(() => saveSettingsAction(s), {
+      onSuccess: () => setSavedSnapshot(JSON.stringify(s)),
+    });
     setErrors(!res.ok && res.errors ? res.errors : {});
   }
 
@@ -148,6 +153,7 @@ export function SettingsForm({
           <Input
             label="Email"
             type="email"
+            spellCheck={false}
             value={s.contact.email}
             error={errors["contact.email"]}
             onChange={(e) => patch("contact", { email: e.target.value })}

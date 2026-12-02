@@ -11,7 +11,7 @@ import { Cells } from "./Cells";
 /** Cover placeholder when an event has no image: the cell field, never a stock photo. */
 export function EventCoverPlaceholder({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("relative overflow-hidden bg-bg-deep [--m:1.5rem]", className)}>
+    <div aria-hidden className={cn("overflow-hidden bg-bg-deep [--m:1.5rem]", className ?? "relative")}>
       <div className="absolute inset-0 texture [--tx:80%] [--ty:20%]" />
       <Cells
         cols={6}

@@ -1,7 +1,9 @@
 "use client";
 
 import { CalendarX2, Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { syncUrlParams } from "@/lib/urlParams";
 import type { EventRecord } from "@/lib/validators";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -10,20 +12,38 @@ import { FilterTabs } from "@/components/ui/FilterTabs";
 import { Input, Select } from "@/components/ui/form";
 import { MeetupIcon, WhatsAppIcon } from "@/components/ui/icons";
 
+type Props = { upcoming: EventRecord[]; past: EventRecord[]; whatsapp: string; meetup: string };
+type Filters = { view: "upcoming" | "past"; q: string; category: string };
+const DEFAULTS: Filters = { view: "upcoming", q: "", category: "all" };
+
+/** Reads the initial filters from the URL (?view=past&category=Workshop&q=…). */
+export function EventsBrowserFromUrl(props: Props) {
+  const sp = useSearchParams();
+  return (
+    <EventsBrowser
+      {...props}
+      initial={{
+        view: sp.get("view") === "past" ? "past" : "upcoming",
+        q: sp.get("q") ?? "",
+        category: sp.get("category") ?? "all",
+      }}
+    />
+  );
+}
+
 export function EventsBrowser({
   upcoming,
   past,
   whatsapp,
   meetup,
-}: {
-  upcoming: EventRecord[];
-  past: EventRecord[];
-  whatsapp: string;
-  meetup: string;
-}) {
-  const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
+  initial = DEFAULTS,
+}: Props & { initial?: Filters }) {
+  const [tab, setTabState] = useState<"upcoming" | "past">(initial.view);
+  const [query, setQueryState] = useState(initial.q);
+  const [category, setCategoryState] = useState(initial.category);
+  const setTab = (v: "upcoming" | "past") => (setTabState(v), syncUrlParams({ view: v }, DEFAULTS));
+  const setQuery = (v: string) => (setQueryState(v), syncUrlParams({ q: v }, DEFAULTS));
+  const setCategory = (v: string) => (setCategoryState(v), syncUrlParams({ category: v }, DEFAULTS));
 
   const source = tab === "upcoming" ? upcoming : past;
   const categories = useMemo(
@@ -57,7 +77,7 @@ export function EventsBrowser({
                 label="Search events"
                 srLabel
                 type="search"
-                placeholder="Search events"
+                placeholder="Search events…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />

@@ -48,9 +48,7 @@ export function AdminNavView({ logo, logoutSlot, pathname }: Props & { pathname:
             aria-current={active(href) ? "page" : undefined}
             className={cn(
               "flex min-h-11 items-center gap-3 rounded-tag px-3 text-body font-semibold transition-colors",
-              active(href)
-                ? "bg-surface-2 text-text-1 shadow-[inset_3px_0_0_var(--color-mint)]"
-                : "text-text-2 hover:bg-surface-1 hover:text-text-1",
+              active(href) ? "bg-surface-2 text-text-1" : "text-text-2 hover:bg-surface-1 hover:text-text-1",
             )}
           >
             <Icon aria-hidden className={cn("size-5", active(href) ? "text-mint" : "text-text-3")} />

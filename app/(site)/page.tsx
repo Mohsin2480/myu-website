@@ -193,12 +193,15 @@ export default async function HomePage() {
           }
           description="AWS Student Builder Groups are university communities supported directly by Amazon Web Services. We give students direct access to AWS technologies, mentorship from certified cloud architects, and career pathways."
         />
-        <ul className="mt-[var(--m)] grid gap-4 md:grid-cols-3">
-          {bridging.map((c, i) => (
-            <li key={c.title}>
-              <FeatureCard index={i + 1} title={c.title}>
-                {c.body}
-              </FeatureCard>
+        <ul className="mt-[var(--m)] grid border-t-[1.5px] border-line-divider md:grid-cols-3">
+          {bridging.map((c) => (
+            <li
+              key={c.title}
+              className="flex flex-col gap-3 border-b-[1.5px] border-line-divider py-6 md:border-b-0 md:py-8 md:pr-8 md:[&+&]:border-l-[1.5px] md:[&+&]:pl-8"
+            >
+              <span aria-hidden className="size-4 bg-mint" />
+              <h3 className="text-subheading text-text-1">{c.title}</h3>
+              <p className="text-body text-pretty text-text-2">{c.body}</p>
             </li>
           ))}
         </ul>
@@ -224,11 +227,9 @@ export default async function HomePage() {
           </div>
         </div>
         <ul className="mt-[var(--m)] grid gap-4 sm:grid-cols-2">
-          {offers.map((c, i) => (
+          {offers.map((c) => (
             <li key={c.title}>
-              <FeatureCard index={i + 1} title={c.title}>
-                {c.body}
-              </FeatureCard>
+              <FeatureCard title={c.title}>{c.body}</FeatureCard>
             </li>
           ))}
         </ul>

@@ -19,6 +19,34 @@
     background: var(--color-mint);
     color: var(--color-ink);
   }
+  /* Browser surfaces carry the brand too: scrollbar, caret, native controls, tap feedback. */
+  html {
+    scrollbar-color: var(--color-line-divider) var(--color-bg-deep);
+    accent-color: var(--color-mint);
+    caret-color: var(--color-mint);
+    -webkit-tap-highlight-color: transparent;
+  }
+  a,
+  button,
+  summary,
+  label,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  select option {
+    background-color: var(--color-surface-1);
+    color: var(--color-text-1);
+  }
+  dialog {
+    overscroll-behavior: contain;
+  }
+  /* Counts and data line up. */
+  .t-data,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
   /* One visible focus style everywhere: 2px mint ring, 2px gap. */
   :focus-visible {
     outline: 2px solid var(--color-mint);
@@ -96,7 +124,8 @@
   animation: marquee var(--marquee-duration) linear infinite;
 }
 .marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
+.marquee:focus-within .marquee-track,
+.marquee[data-paused] .marquee-track {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -106,7 +135,8 @@
     width: 100% !important;
     justify-content: center;
   }
-  .marquee-track [data-dup] {
+  .marquee-track [data-dup],
+  .marquee-toggle {
     display: none;
   }
 }

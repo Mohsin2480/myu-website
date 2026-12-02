@@ -5,7 +5,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { Hl, SectionHeading } from "@/components/ui/SectionHeading";
-import { GalleryBrowser } from "./GalleryBrowser";
+import { Suspense } from "react";
+import { GalleryBrowser, GalleryBrowserFromUrl } from "./GalleryBrowser";
 
 const description = "Photos from AWS Student Builder Group MYU workshops, hackathons and meetups.";
 
@@ -20,6 +21,17 @@ export default async function GalleryPage() {
   const [items, { albums, links }] = await Promise.all([getVisibleGallery(), getSettings()]);
   const usedAlbums = albums.filter((a) => items.some((i) => i.album === a));
   const extra = [...new Set(items.map((i) => i.album))].filter((a) => !albums.includes(a));
+  const browserAlbums = [...usedAlbums, ...extra];
+  const browserItems = items.map((i) => ({
+    id: i.id,
+    src: i.imageUrl,
+    alt: i.caption || `Photo from ${i.album}`,
+    caption: i.caption,
+    blurDataUrl: i.blurDataUrl,
+    width: i.width,
+    height: i.height,
+    album: i.album,
+  }));
 
   return (
     <>
@@ -50,19 +62,9 @@ export default async function GalleryPage() {
             </ButtonLink>
           </Card>
         ) : (
-          <GalleryBrowser
-            albums={[...usedAlbums, ...extra]}
-            items={items.map((i) => ({
-              id: i.id,
-              src: i.imageUrl,
-              alt: i.caption || `Photo from ${i.album}`,
-              caption: i.caption,
-              blurDataUrl: i.blurDataUrl,
-              width: i.width,
-              height: i.height,
-              album: i.album,
-            }))}
-          />
+          <Suspense fallback={<GalleryBrowser albums={browserAlbums} items={browserItems} />}>
+            <GalleryBrowserFromUrl albums={browserAlbums} items={browserItems} />
+          </Suspense>
         )}
       </Section>
     </>
