@@ -8,9 +8,9 @@ const logoutForm = (
   <form action={logout}>
     <button
       type="submit"
-      className="flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-body text-ink-2 hover:text-ink"
+      className="flex min-h-11 w-full items-center gap-3 rounded-tag px-3 text-body text-text-2 hover:text-text-1"
     >
-      <LogOut aria-hidden className="size-5 text-ink-3" />
+      <LogOut aria-hidden className="size-5 text-text-3" />
       Log out
     </button>
   </form>

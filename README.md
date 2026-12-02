@@ -80,9 +80,8 @@ app/
   api/admin/         upload (Vercel Blob client tokens), upload-local (dev only)
   not-found.tsx, global-error.tsx, sitemap.ts, robots.ts, icon.png, apple-icon.png
 components/
-  ui/                design-system components (Button, Card, Section, Container, Route/Stop, Accordion, Modal,
-                     Badge, form Input/Textarea/Select/Checkbox, ImageGrid, EventCard, TeamCard, Sticker …)
-  sections/          page sections (PageHero, NextSessionBoard, RewardsLine)
+  ui/                design-system components (Button, Card, Section, Container, Accordion, Modal, Badge,
+                     form Input/Textarea/Select/Checkbox, ImageGrid, EventCard, TeamCard, SectionHeading, Cells …)
   layout/            Navbar, Footer, AnnouncementBanner, SiteChrome, SocialLinks
   admin/             admin-only client components (forms, lists, uploader, toasts)
 lib/
@@ -95,24 +94,20 @@ lib/
 styles/tokens.css    the design language as tokens (the only place colours, type, radii are defined)
 public/brand/        mark.png (logo), hero-home.webp, hero-community.webp, contact.webp, og.png
 assets-src/          original illustrations; scripts/cutout.mjs re-creates the transparent WebPs
-docs/                website spec, website design system, poster design language, owner's guide
+docs/                website spec, design language, owner's guide
 ```
 
 ## How content updates reach the site
 
 Public pages are prerendered and cached (`"use cache"` with tags `events`, `team`, `gallery`, `settings`). Every admin save calls `updateTag(...)`, so changes show on the next page load. Event lists also refresh every 15 minutes, which moves finished events from Upcoming to Past automatically.
 
-## Design system
+## Design language
 
-The website uses the **Builder Line** identity, documented in [`docs/WEBSITE-DESIGN.md`](docs/WEBSITE-DESIGN.md):
+The visual identity comes from [`docs/ASBG-MYU-Design-Language.md`](docs/ASBG-MYU-Design-Language.md) (v2.1): a dark grid with mint as the signal colour, Noto Sans for text, Source Code Pro for data, and cells on a module grid.
 
-- A student’s route into the cloud is drawn as a transit line in the logo’s mint, with a station for each section.
-- The type is Overpass, a signage face, on white with navy sign panels.
-- The owner’s sticker illustrations are placed on the page as stickers.
-
-Every colour, size, radius, shadow and easing is a token in [`styles/tokens.css`](styles/tokens.css), and Tailwind’s default palette is switched off. Motion is CSS-only: scroll-driven line and stations, plus React `<ViewTransition>` for page changes. All of it is disabled with reduced motion.
-
-The poster and social design language in [`docs/ASBG-MYU-Design-Language.md`](docs/ASBG-MYU-Design-Language.md) still applies to posters.
+- Every colour, font size, radius and shadow is a token in [`styles/tokens.css`](styles/tokens.css).
+- Tailwind's default palette is switched off, so off-brand colours can't creep in.
+- The poster type scale is adapted for the web with the same ratios between levels, fluid from 360 px to 1280 px.
 
 ## Security notes
 
@@ -130,4 +125,4 @@ All of these live in [`lib/siteConfig.ts`](lib/siteConfig.ts), and most can also
 - Gallery albums: Workshops, Hackathons, Meetups, Socials.
 - Contact form emails: not sent. Messages are stored in the admin inbox. Email alerts (for example with Resend) can be added later.
 - Analytics and CAPTCHA: not included.
-- AWS logo: the lockup uses the chapter mark and name only. The official AWS logo isn't in the repo, and AWS logos should only come from official files.
+- AWS logo: the navbar uses the "mark + name" lockup, because the design language only allows the official AWS logo file and it isn't in the repo yet. Once you add the official white AWS logo to `public/brand/`, update `components/ui/Lockup.tsx` to the full lockup (AWS logo, divider, mark, name).

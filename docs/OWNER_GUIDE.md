@@ -54,7 +54,7 @@ Albums (the filter buttons on the Gallery page) are managed in **Settings → Ga
 
 ## Add team members
 
-The site ships with three cards marked **Sample**. Edit them into real people, or delete them.
+The site ships with three cards marked **SAMPLE**. Edit them into real people, or delete them.
 
 1. Go to **Team → Add member**.
 2. Enter the **Name** and **Role** (for example "Chapter Lead"), and choose the **Group**: Faculty Advisor / Mentors, Chapter Leads, Core Team or Members/Volunteers.
@@ -89,7 +89,7 @@ Every button on the site (Become Member, WhatsApp Community, Claim Rewards, soci
 
 Messages sent from the Contact page land in **Inbox**.
 
-- New messages are marked **New**. Opening one marks it as read.
+- New messages are marked **NEW**. Opening one marks it as read.
 - Use **Reply by email** to answer from your email app.
 - Use **Mark unread** or **Delete** to manage the inbox.
 

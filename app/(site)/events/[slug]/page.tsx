@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarPlus } from "lucide-react";
+import { CalendarPlus } from "lucide-react";
 import { getPublishedEventBySlug, getPublishedEvents } from "@/lib/data";
-import { formatTimeRange, modeLabel, venueText } from "@/lib/format";
+import { formatDate, formatTimeRange, isoDate, modeLabel, venueText } from "@/lib/format";
 import { getSiteUrl, siteConfig } from "@/lib/siteConfig";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { MetaStrip } from "@/components/ui/CheckList";
 import { Container } from "@/components/ui/Container";
-import { coverTransitionName, DateBlock, EventCoverPlaceholder } from "@/components/ui/EventCard";
+import { CtaBar } from "@/components/ui/CtaBar";
+import { EventCoverPlaceholder } from "@/components/ui/EventCard";
 import { ImageGrid } from "@/components/ui/ImageGrid";
-import { LineBullet } from "@/components/ui/LineBullet";
 import { Markdown } from "@/components/ui/Markdown";
-import { StationMarker } from "@/components/ui/Route";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ShareButtons } from "@/components/ui/ShareButtons";
 
 const PLACEHOLDER = "__placeholder__";
@@ -56,7 +56,6 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
   if (!event) notFound();
 
   const url = `${getSiteUrl()}/events/${event.slug}`;
-  const hasMain = Boolean(event.description) || event.galleryImageUrls.length > 0;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -79,12 +78,6 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
     ...(event.coverImageUrl ? { image: [event.coverImageUrl] } : {}),
   };
 
-  const facts = [
-    { k: "Time", v: formatTimeRange(event.startDateTime, event.endDateTime) },
-    { k: "Venue", v: venueText(event) },
-    { k: "Format", v: modeLabel[event.mode] ?? event.mode },
-  ];
-
   return (
     <article>
       <script
@@ -92,147 +85,113 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
         // JSON.stringify output with "<" escaped cannot break out of the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <header className="relative overflow-hidden">
-        <Container className="relative pt-10 pb-14 md:pt-14 md:pb-20">
-          <span
-            aria-hidden
-            className="absolute top-[calc(6.5rem+1rem)] bottom-0 left-[calc(var(--gutter)+var(--rail)/2-var(--line-w)/2)] w-[var(--line-w)] rounded-t-full bg-mint md:top-[calc(7.5rem+1rem)]"
-          />
-          <div className="pl-[var(--rail)]">
-            <Link
-              href="/events"
-              className="inline-flex min-h-11 items-center gap-2 text-small font-bold text-ink-2 transition-colors hover:text-ink"
-            >
-              <ArrowLeft aria-hidden className="size-4" strokeWidth={2.5} />
-              All events
-            </Link>
-          </div>
-          <StationMarker name={event.category} terminus className="top-[6.5rem] md:top-[7.5rem]" />
-          <div className="mt-8 grid gap-10 pl-[var(--rail)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
-            <div className="rise flex flex-col gap-6">
-              <div className="flex flex-wrap items-center gap-3" style={{ "--i": 0 } as React.CSSProperties}>
-                <LineBullet category={event.category} size="sm" />
-                <span className="text-small font-bold text-ink">{event.category}</span>
-                {event.isPast ? <Badge variant="alert">This event has ended</Badge> : null}
-              </div>
-              <h1 className="max-w-[18ch] text-title" style={{ "--i": 1 } as React.CSSProperties}>
-                {event.title}
-              </h1>
-              <p className="max-w-[36rem] text-lead text-ink-2" style={{ "--i": 2 } as React.CSSProperties}>
-                {event.shortDescription}
-              </p>
-              <div className="flex flex-wrap gap-3" style={{ "--i": 3 } as React.CSSProperties}>
-                {event.registrationUrl && !event.isPast ? (
-                  <ButtonLink href={event.registrationUrl} icon="external">
-                    Register now
-                  </ButtonLink>
-                ) : null}
-                <ButtonLink
-                  href={`/events/${event.slug}/calendar`}
-                  external={false}
-                  variant="secondary"
-                  iconLeft={<CalendarPlus className="size-5" />}
-                  download={`${event.slug}.ics`}
-                >
-                  Add to calendar
-                </ButtonLink>
-              </div>
+      <header className="relative isolate overflow-hidden border-b-[1.5px] border-line-cell">
+        <div aria-hidden className="absolute inset-0 -z-10 texture" />
+        <Container className="grid gap-10 py-[calc(var(--m)*1.25)] lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div className="flex flex-col gap-6">
+            <Eyebrow>
+              {event.category} · {modeLabel[event.mode]}
+            </Eyebrow>
+            <h1 className="text-title text-balance">{event.title}</h1>
+            <p className="max-w-xl text-body text-text-2">{event.shortDescription}</p>
+            <MetaStrip
+              items={[
+                {
+                  k: "Date",
+                  v: <time dateTime={isoDate(event.startDateTime)}>{formatDate(event.startDateTime)}</time>,
+                },
+                { k: "Time", v: formatTimeRange(event.startDateTime, event.endDateTime) },
+                { k: "Venue", v: venueText(event) },
+              ]}
+            />
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink
+                href={`/events/${event.slug}/calendar`}
+                external={false}
+                variant="secondary"
+                iconLeft={<CalendarPlus className="size-5" />}
+                download={`${event.slug}.ics`}
+              >
+                Add to calendar
+              </ButtonLink>
+              <ButtonLink href="/events" variant="ghost" icon="arrow">
+                All events
+              </ButtonLink>
             </div>
-            <ViewTransition name={coverTransitionName(event.slug)} share="morph" default="none">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-concrete">
-                {event.coverImageUrl ? (
-                  <Image
-                    src={event.coverImageUrl}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="object-cover"
-                    loading="eager"
-                    fetchPriority="high"
-                    placeholder={event.coverImageBlur ? "blur" : "empty"}
-                    blurDataURL={event.coverImageBlur || undefined}
-                  />
-                ) : (
-                  <EventCoverPlaceholder category={event.category} className="absolute inset-0" />
-                )}
-              </div>
-            </ViewTransition>
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-tile border-[1.5px] border-line-cell">
+            {event.coverImageUrl ? (
+              <Image
+                src={event.coverImageUrl}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
+                loading="eager"
+                fetchPriority="high"
+                placeholder={event.coverImageBlur ? "blur" : "empty"}
+                blurDataURL={event.coverImageBlur || undefined}
+              />
+            ) : (
+              <EventCoverPlaceholder className="absolute inset-0" />
+            )}
           </div>
         </Container>
       </header>
 
-      {/* departure board: the facts people check */}
-      <section aria-label="When and where" className="on-navy">
-        <Container className="grid gap-8 py-10 pl-[calc(var(--gutter)+var(--rail))] md:grid-cols-[auto_1fr] md:items-center md:gap-14">
-          <DateBlock iso={event.startDateTime} />
-          <dl className="grid gap-6 sm:grid-cols-3">
-            {facts.map((f) => (
-              <div key={f.k} className="flex flex-col gap-1">
-                <dt className="text-small font-bold text-ink-3">{f.k}</dt>
-                <dd className="t-data text-lead font-bold text-ink">{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
+      {event.registrationUrl ? <CtaBar href={event.registrationUrl} action="Register now" /> : null}
 
-      <Container className="section-y">
-        <div
-          className={
-            hasMain
-              ? "grid gap-14 pl-[var(--rail)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
-              : "pl-[var(--rail)]"
-          }
-        >
-          {hasMain ? (
-            <div className="flex flex-col gap-14">
-              {event.description ? (
-                <section aria-labelledby="about-title" className="flex flex-col gap-5">
-                  <h2 id="about-title" className="text-heading">
-                    About this event
-                  </h2>
-                  <Markdown>{event.description}</Markdown>
-                </section>
-              ) : null}
-              {event.galleryImageUrls.length ? (
-                <section aria-labelledby="photos-title" className="flex flex-col gap-6">
-                  <h2 id="photos-title" className="text-heading">
-                    Photos
-                  </h2>
-                  <ImageGrid
-                    className="lg:columns-3"
-                    images={event.galleryImageUrls.map((src, i) => ({
-                      id: `${i}`,
-                      src,
-                      alt: `${event.title}, photo ${i + 1}`,
-                      width: 1600,
-                      height: 1200,
-                    }))}
-                  />
-                </section>
-              ) : null}
-            </div>
+      <Container className="grid gap-12 section-y lg:grid-cols-[1.6fr_1fr]">
+        <div className="flex flex-col gap-10">
+          {event.description ? (
+            <section aria-labelledby="about-title" className="flex flex-col gap-4">
+              <h2 id="about-title" className="text-heading">
+                About this event
+              </h2>
+              <Markdown>{event.description}</Markdown>
+            </section>
           ) : null}
 
-          <aside className={hasMain ? "flex flex-col gap-10" : "grid gap-10 md:grid-cols-2"}>
-            {event.speakers.length ? (
-              <section aria-labelledby="speakers-title">
-                <h2 id="speakers-title" className="mb-4 text-subheading">
-                  Speakers
-                </h2>
-                <ul className="flex flex-col border-t border-rule">
-                  {event.speakers.map((s) => (
-                    <li key={s.name} className="flex flex-col gap-0.5 border-b border-rule py-4">
-                      <span className="text-lead font-bold text-ink">{s.name}</span>
-                      {s.role ? <span className="text-small text-ink-2">{s.role}</span> : null}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-            <ShareButtons url={url} title={event.title} />
-          </aside>
+          {event.galleryImageUrls.length ? (
+            <section aria-labelledby="photos-title" className="flex flex-col gap-6">
+              <h2 id="photos-title" className="text-heading">
+                Photos
+              </h2>
+              <ImageGrid
+                images={event.galleryImageUrls.map((src, i) => ({
+                  id: `${i}`,
+                  src,
+                  alt: `${event.title}, photo ${i + 1}`,
+                  width: 1600,
+                  height: 1200,
+                }))}
+              />
+            </section>
+          ) : null}
         </div>
+
+        <aside className="flex flex-col gap-6">
+          {event.speakers.length ? (
+            <Card className="p-6">
+              <h2 className="mb-4 t-label text-text-3">Speakers</h2>
+              <ul className="flex flex-col divide-y-[1.5px] divide-line-cell">
+                {event.speakers.map((s) => (
+                  <li key={s.name} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+                    <span className="text-body font-semibold text-text-1">{s.name}</span>
+                    {s.role ? <span className="text-label text-text-2">{s.role}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ) : null}
+          <Card className="flex flex-col gap-4 p-6">
+            <div className="flex flex-wrap gap-2">
+              <Badge>{event.category}</Badge>
+              <Badge>{modeLabel[event.mode]}</Badge>
+            </div>
+            <ShareButtons url={url} title={event.title} />
+          </Card>
+        </aside>
       </Container>
     </article>
   );

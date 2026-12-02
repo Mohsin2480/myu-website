@@ -11,7 +11,6 @@ import { Checkbox, FormStatus, Input, Select, Textarea } from "@/components/ui/f
 import { ImageUploader } from "./ImageUploader";
 import { Thumb } from "./Thumb";
 import { useAction } from "./useAction";
-import { useUnsavedChanges } from "./useUnsavedChanges";
 
 export function TeamForm({
   member,
@@ -25,7 +24,7 @@ export function TeamForm({
   nextOrder: number;
 }) {
   const router = useRouter();
-  const [initial] = useState<TeamInput>(() => ({
+  const [f, setF] = useState<TeamInput>(() => ({
     name: member?.name ?? "",
     role: member?.role ?? "",
     group: member?.group ?? groups[0]?.id ?? "",
@@ -40,9 +39,6 @@ export function TeamForm({
     isVisible: member?.isVisible ?? true,
     isSample: false,
   }));
-  const [f, setF] = useState<TeamInput>(initial);
-  const [saved, setSaved] = useState(false);
-  useUnsavedChanges(!saved && JSON.stringify(f) !== JSON.stringify(initial));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
   const { pending, run } = useAction();
@@ -51,10 +47,7 @@ export function TeamForm({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const res = await run(() => saveTeamMemberAction(member?.id ?? null, f), {
-      onSuccess: () => {
-        setSaved(true);
-        router.push("/admin/team");
-      },
+      onSuccess: () => router.push("/admin/team"),
     });
     setErrors(!res.ok && res.errors ? res.errors : {});
   }
@@ -150,7 +143,6 @@ export function TeamForm({
               label="Email"
               optional
               type="email"
-              spellCheck={false}
               value={f.email}
               error={errors.email}
               onChange={(e) => set("email", e.target.value)}
@@ -163,7 +155,7 @@ export function TeamForm({
           />
         </Card>
         <Card className="flex flex-col gap-4 p-5 md:p-6">
-          <h2 className="text-lead font-extrabold text-ink">Photo</h2>
+          <h2 className="t-label text-text-3">Photo</h2>
           {f.photoUrl ? (
             <Thumb
               src={f.photoUrl}

@@ -3,47 +3,30 @@ import mark from "@/public/brand/mark.png";
 import { cn } from "@/lib/format";
 
 /**
- * Logo lockup: the mint chip mark on its navy sign tile, then the group name. The tile keeps
- * the mark at full contrast on white pages.
+ * "Mark + name" lockup (design language Part 5). The full lockup also needs the official
+ * white AWS logo; that slot stays empty until the file is added to /public/brand.
  */
-export function Lockup({
-  className,
-  size = "md",
-  onDark,
-}: {
-  className?: string;
-  size?: "md" | "lg";
-  onDark?: boolean;
-}) {
+export function Lockup({ className, size = "md" }: { className?: string; size?: "md" | "lg" }) {
   return (
-    <span translate="no" className={cn("inline-flex items-center gap-3", className)}>
+    <span className={cn("inline-flex items-center gap-3", className)}>
+      <Image
+        src={mark}
+        alt=""
+        aria-hidden
+        className={cn("flex-none", size === "lg" ? "size-14" : "size-10")}
+        sizes={size === "lg" ? "56px" : "40px"}
+        preload={false}
+      />
       <span
         className={cn(
-          "grid flex-none place-items-center rounded-sm",
-          onDark ? "bg-navy-2 ring-1 ring-navy-line" : "bg-navy",
-          size === "lg" ? "size-14 rounded-md" : "size-10",
+          "font-medium tracking-[0.12em] text-text-1 uppercase",
+          size === "lg" ? "text-[0.8125rem] leading-[1.25]" : "text-[0.6875rem] leading-[1.25]",
         )}
       >
-        <Image
-          src={mark}
-          alt=""
-          aria-hidden
-          className={size === "lg" ? "size-10" : "size-7"}
-          sizes={size === "lg" ? "40px" : "28px"}
-        />
-      </span>
-      <span className="flex min-w-0 flex-col leading-tight whitespace-nowrap">
-        <span
-          className={cn(
-            "font-extrabold tracking-[-0.01em] text-ink",
-            size === "lg" ? "text-lead" : "text-small",
-          )}
-        >
-          AWS Student Builder Group
-        </span>
-        <span className={cn("font-semibold text-ink-3", size === "lg" ? "text-small" : "text-label")}>
-          Muslim Youth University
-        </span>
+        AWS Student
+        <br />
+        Builder Group
+        <span className="block text-mint">MYU</span>
       </span>
     </span>
   );

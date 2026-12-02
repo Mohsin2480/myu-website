@@ -1,48 +1,29 @@
 "use client";
 
-import { Search } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { CalendarX2, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { EventRecord } from "@/lib/validators";
-import { syncUrlParams } from "@/lib/urlParams";
 import { ButtonLink } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { EventCard } from "@/components/ui/EventCard";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { Input, Select } from "@/components/ui/form";
 import { MeetupIcon, WhatsAppIcon } from "@/components/ui/icons";
-
-type Props = { upcoming: EventRecord[]; past: EventRecord[]; whatsapp: string; meetup: string };
-type Filters = { view: "upcoming" | "past"; q: string; category: string };
-const DEFAULTS: Filters = { view: "upcoming", q: "", category: "all" };
-
-/** Reads the initial filters from the URL (?view=past&category=Workshop&q=…). */
-export function EventsBrowserFromUrl(props: Props) {
-  const sp = useSearchParams();
-  return (
-    <EventsBrowser
-      {...props}
-      initial={{
-        view: sp.get("view") === "past" ? "past" : "upcoming",
-        q: sp.get("q") ?? "",
-        category: sp.get("category") ?? "all",
-      }}
-    />
-  );
-}
 
 export function EventsBrowser({
   upcoming,
   past,
   whatsapp,
   meetup,
-  initial = DEFAULTS,
-}: Props & { initial?: Filters }) {
-  const [tab, setTabState] = useState<"upcoming" | "past">(initial.view);
-  const [query, setQueryState] = useState(initial.q);
-  const [category, setCategoryState] = useState(initial.category);
-  const setTab = (v: "upcoming" | "past") => (setTabState(v), syncUrlParams({ view: v }, DEFAULTS));
-  const setQuery = (v: string) => (setQueryState(v), syncUrlParams({ q: v }, DEFAULTS));
-  const setCategory = (v: string) => (setCategoryState(v), syncUrlParams({ category: v }, DEFAULTS));
+}: {
+  upcoming: EventRecord[];
+  past: EventRecord[];
+  whatsapp: string;
+  meetup: string;
+}) {
+  const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
 
   const source = tab === "upcoming" ? upcoming : past;
   const categories = useMemo(
@@ -58,8 +39,8 @@ export function EventsBrowser({
   const filtering = query.trim() !== "" || category !== "all";
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 border-b border-rule pb-6 md:flex-row md:items-center md:justify-between">
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <FilterTabs
           label="Show events"
           value={tab}
@@ -76,13 +57,13 @@ export function EventsBrowser({
                 label="Search events"
                 srLabel
                 type="search"
-                placeholder="Search events…"
+                placeholder="Search events"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
               <Search
                 aria-hidden
-                className="pointer-events-none absolute top-3.5 right-4 size-5 text-ink-3"
+                className="pointer-events-none absolute top-3.5 right-4 size-5 text-text-3"
               />
             </div>
             <Select label="Category" srLabel value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -101,9 +82,8 @@ export function EventsBrowser({
         {shown.length} {tab} {shown.length === 1 ? "event" : "events"} shown
       </p>
 
-      <h2 className="sr-only">{tab === "upcoming" ? "Upcoming events" : "Past events"}</h2>
       {shown.length > 0 ? (
-        <ul>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((e, i) => (
             <li key={e.id}>
               <EventCard
@@ -115,23 +95,19 @@ export function EventsBrowser({
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-start gap-5 py-14">
-          <svg aria-hidden viewBox="0 0 180 24" className="h-6 w-44">
-            <path d="M4 12 H140" stroke="#1ee37b" strokeWidth="6" strokeLinecap="round" />
-            <circle cx="160" cy="12" r="9" fill="#0b1d2e" />
-            <circle cx="160" cy="12" r="3.5" fill="#1ee37b" />
-          </svg>
-          <h2 className="max-w-[22ch] text-heading">
+        <Card className="flex flex-col items-start gap-4 p-8">
+          <CalendarX2 aria-hidden className="size-8 text-mint" />
+          <h2 className="text-subheading">
             {filtering
-              ? "No events match that search"
+              ? "No events match your search"
               : tab === "upcoming"
                 ? "No upcoming events right now"
                 : "No past events yet"}
           </h2>
-          <p className="max-w-prose text-lead text-ink-2">
+          <p className="max-w-prose text-body text-text-2">
             {filtering
-              ? "Try another word or pick All categories."
-              : "New sessions go to the WhatsApp community and Meetup first. Join to hear about the next one."}
+              ? "Try another keyword or category."
+              : "New sessions are announced in our WhatsApp community and on Meetup first. Join to hear about the next one."}
           </p>
           {!filtering ? (
             <div className="flex flex-wrap gap-3">
@@ -143,7 +119,7 @@ export function EventsBrowser({
               </ButtonLink>
             </div>
           ) : null}
-        </div>
+        </Card>
       )}
     </div>
   );
