@@ -79,7 +79,7 @@ The **Giveaway notice** on the Community page works the same way.
 
 ## Update links, email and phone
 
-Every button on the site (Become Member, WhatsApp Community, Claim Rewards, social icons…) reads its link from **Settings**.
+Every button on the site (Become a member, Join on WhatsApp, Claim your rewards, social icons…) reads its link from **Settings**.
 
 1. Go to **Settings → Links** or **Contact details**.
 2. Paste the new full link (it must start with `https://`) or type the new email or phone number.

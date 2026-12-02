@@ -15,7 +15,7 @@ import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ContactForm } from "./ContactForm";
 
 const description =
-  "Contact AWS Student Builder Group MYU by email, phone, WhatsApp or the contact form. We usually reply within a few days.";
+  "Contact the AWS Student Builder Group MYU by email, telephone, WhatsApp or the contact form. We usually reply within a few days.";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -37,11 +37,11 @@ export default async function ContactPage() {
           <div className="flex flex-col gap-6">
             <Eyebrow>Contact us</Eyebrow>
             <h1 id="contact-title" className="text-display">
-              Say <Hl>hello.</Hl>
+              Get in <Hl>touch.</Hl>
             </h1>
             <p className="max-w-xl text-body text-text-2">
-              Questions about events, membership, partnerships or speaking at MYU? Reach us by email, phone or
-              WhatsApp, or send a message below.
+              For enquiries about events, membership, partnerships or speaking opportunities at MYU, please
+              contact us by email, telephone or WhatsApp, or use the form below.
             </p>
             <ul className="flex flex-col gap-2">
               <li>
@@ -67,14 +67,14 @@ export default async function ContactPage() {
             </ul>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={links.whatsapp} iconLeft={<WhatsAppIcon className="size-5" />}>
-                WhatsApp Community
+                Join on WhatsApp
               </ButtonLink>
               <ButtonLink
                 href={links.meetup}
                 variant="secondary"
                 iconLeft={<MeetupIcon className="size-5" />}
               >
-                Meetup
+                Join on Meetup
               </ButtonLink>
             </div>
           </div>
@@ -104,7 +104,7 @@ export default async function ContactPage() {
                   Send us a <Hl>message</Hl>
                 </>
               }
-              description="All fields are required. We'll reply to the email address you give us."
+              description="All fields are required. We will reply to the email address you provide."
             />
             <div className="flex flex-col gap-3">
               <h3 className="t-label text-text-3">Follow us</h3>

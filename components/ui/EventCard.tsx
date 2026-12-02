@@ -59,7 +59,7 @@ export function EventCard({
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">
         <div className="flex flex-wrap items-center gap-2">
-          {featured ? <Badge variant="tag">Next up</Badge> : null}
+          {featured ? <Badge variant="tag">Next event</Badge> : null}
           <Badge>{event.category}</Badge>
           {past ? <Badge>Past</Badge> : null}
         </div>
@@ -90,7 +90,7 @@ export function EventCard({
         {event.registrationUrl && !past ? (
           <div className="relative z-10 mt-auto pt-2">
             <ButtonLink href={event.registrationUrl} size="sm" icon="external">
-              Register now
+              Register
             </ButtonLink>
           </div>
         ) : null}

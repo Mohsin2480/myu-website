@@ -19,7 +19,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="mb-4 t-label text-text-3">Explore</h2>
+          <h2 className="mb-4 t-label text-text-3">Pages</h2>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1 md:grid-cols-1">
             {navItems.map((item) => (
               <li key={item.href}>

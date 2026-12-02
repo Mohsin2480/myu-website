@@ -9,7 +9,7 @@ export function ErrorView({
   reset,
   digest,
   homeHref = "/",
-  homeLabel = "Back to home",
+  homeLabel = "Return to the home page",
 }: {
   reset: () => void;
   digest?: string;
@@ -22,13 +22,13 @@ export function ErrorView({
       <div className="mx-auto flex w-full max-w-content flex-col gap-6 px-[calc(var(--m)/2)]">
         <Eyebrow>Something went wrong</Eyebrow>
         <h1 id="error-title" className="text-title">
-          That didn&apos;t <Hl>load.</Hl>
+          This page could not be <Hl>loaded.</Hl>
         </h1>
         <p className="max-w-xl text-body text-text-2">
-          A temporary problem stopped this page from loading. Try again, and if it keeps happening, let us
-          know.
+          A temporary error prevented this page from loading. Please try again. If the problem persists,
+          please contact us.
         </p>
-        {digest ? <p className="t-data text-label text-text-3">Ref: {digest}</p> : null}
+        {digest ? <p className="t-data text-label text-text-3">Reference: {digest}</p> : null}
         <div className="flex flex-wrap gap-3">
           <Button onClick={reset} icon="arrow">
             Try again

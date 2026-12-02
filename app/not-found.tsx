@@ -29,14 +29,15 @@ export default function NotFound() {
             Page not <Hl>found.</Hl>
           </h1>
           <p className="max-w-xl text-body text-text-2">
-            This page doesn&apos;t exist or has moved. Check the link, or head back to the home page.
+            The page you requested does not exist or has been moved. Please check the address or return to the
+            home page.
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/" icon="arrow">
-              Back to home
+              Return to the home page
             </ButtonLink>
             <ButtonLink href="/events" variant="secondary">
-              See events
+              View events
             </ButtonLink>
           </div>
         </Container>
