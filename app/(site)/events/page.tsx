@@ -5,7 +5,7 @@ import { Hl, SectionHeading } from "@/components/ui/SectionHeading";
 import { EventsBrowser } from "./EventsBrowser";
 
 const description =
-  "Upcoming and past AWS Student Builder Group MYU events: hands-on workshops, certification bootcamps, hackathons and meetups.";
+  "Upcoming and past events of the AWS Student Builder Group MYU, including hands-on workshops, certification bootcamps, hackathons and meetups.";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -26,10 +26,10 @@ export default async function EventsPage() {
           eyebrow="Events"
           title={
             <>
-              Show up and <Hl>build.</Hl>
+              Chapter <Hl>events</Hl>
             </>
           }
-          description="Workshops, certification bootcamps, hackathons and meetups. Free for MYU students."
+          description="Workshops, certification bootcamps, hackathons and meetups, open to all MYU students at no cost."
         />
       </Section>
       <Section className="pt-0!">

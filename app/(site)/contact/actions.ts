@@ -21,14 +21,14 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   // Honeypot: real people never see or fill this field. Pretend success so bots move on.
   if (String(formData.get("company") ?? "").trim() !== "") {
-    return { status: "success", message: "Thanks! Your message has been sent." };
+    return { status: "success", message: "Thank you. Your message has been sent." };
   }
 
   const parsed = contactInputSchema.safeParse(values);
   if (!parsed.success) {
     return {
       status: "error",
-      message: "Please fix the highlighted fields.",
+      message: "Please correct the highlighted fields.",
       errors: fieldErrors(parsed.error),
       values,
     };
@@ -38,7 +38,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return {
       status: "error",
       message:
-        "You've sent several messages in a short time. Please try again in an hour, or message us on WhatsApp.",
+        "You have sent several messages in a short time. Please try again in an hour or contact us on WhatsApp.",
       values,
     };
   }
@@ -49,9 +49,9 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     console.error("Contact form save failed", err);
     return {
       status: "error",
-      message: "We couldn't send your message right now. Please email us instead.",
+      message: "Your message could not be sent. Please email us instead.",
       values,
     };
   }
-  return { status: "success", message: "Thanks! Your message has been sent. We'll reply by email." };
+  return { status: "success", message: "Thank you. Your message has been sent, and we will reply by email." };
 }

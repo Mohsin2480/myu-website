@@ -8,7 +8,7 @@ import { Hl, SectionHeading } from "@/components/ui/SectionHeading";
 import { TeamCard } from "@/components/ui/TeamCard";
 
 const description =
-  "Meet the faculty advisors, chapter leads, core team and volunteers behind AWS Student Builder Group MYU.";
+  "The faculty advisors, chapter leads, core team members and volunteers of the AWS Student Builder Group MYU.";
 
 export const metadata: Metadata = {
   title: "Team",
@@ -31,10 +31,10 @@ export default async function TeamPage() {
           eyebrow="Team"
           title={
             <>
-              The <Hl>builders</Hl> behind MYU
+              Our <Hl>team</Hl>
             </>
           }
-          description="Students and mentors who run the labs, plan the events and keep the community going."
+          description="The faculty advisors, chapter leads and student volunteers who organize the chapter's labs and events."
         />
       </Section>
 
@@ -42,13 +42,13 @@ export default async function TeamPage() {
         {withMembers.length === 0 ? (
           <Card className="flex flex-col items-start gap-4 p-8">
             <Users aria-hidden className="size-8 text-mint" />
-            <h2 className="text-subheading">Team announcement coming soon</h2>
+            <h2 className="text-subheading">The team will be announced soon</h2>
             <p className="max-w-prose text-body text-text-2">
-              We&apos;re putting the team together. Want to help run the chapter? Say hi in the WhatsApp
-              group.
+              The chapter team is currently being formed. Students who would like to help run the chapter are
+              welcome to get in touch through the WhatsApp group.
             </p>
             <ButtonLink href={links.whatsapp} icon="external">
-              Join WhatsApp
+              Join on WhatsApp
             </ButtonLink>
           </Card>
         ) : (

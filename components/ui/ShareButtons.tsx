@@ -20,7 +20,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
   const enc = encodeURIComponent;
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="t-label text-text-3">Share</h2>
+      <h2 className="t-label text-text-3">Share this event</h2>
       <ul className="flex flex-wrap gap-2">
         {canShare ? (
           <li>

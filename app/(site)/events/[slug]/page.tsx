@@ -139,7 +139,9 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
         </Container>
       </header>
 
-      {event.registrationUrl ? <CtaBar href={event.registrationUrl} action="Register now" /> : null}
+      {event.registrationUrl ? (
+        <CtaBar href={event.registrationUrl} action="Register for this event" />
+      ) : null}
 
       <Container className="grid gap-12 section-y lg:grid-cols-[1.6fr_1fr]">
         <div className="flex flex-col gap-10">

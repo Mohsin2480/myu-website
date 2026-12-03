@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Info } from "lucide-react";
 import heroCommunity from "@/public/brand/hero-community.webp";
 import { getSettings } from "@/lib/data";
+import { siteConfig } from "@/lib/siteConfig";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -14,7 +15,7 @@ import { Eyebrow, Hl, SectionHeading } from "@/components/ui/SectionHeading";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 
 const description =
-  "AWS Student Builder Group is the official student-led AWS chapter on campus. Claim up to $579 of AWS student rewards and join the MYU builder community.";
+  "The official student-led AWS chapter at Muslim Youth University. Students can claim AWS rewards worth up to $579 and join the chapter community.";
 
 export const metadata: Metadata = {
   title: "Community",
@@ -24,31 +25,31 @@ export const metadata: Metadata = {
 };
 
 const rewards = [
-  { value: "$449", label: "12 months of Skill Builder Premium" },
-  { value: "$30", label: "AWS credits at 7 and 14 badges" },
-  { value: "$100", label: "AWS certification voucher at 21 badges" },
+  { value: "$449", label: "12 months of AWS Skill Builder Premium" },
+  { value: "$30", label: "AWS credits on earning 7 and 14 badges" },
+  { value: "$100", label: "AWS certification voucher on earning 21 badges" },
 ];
 
 const questions = [
   {
-    q: "Who can claim the student rewards?",
-    a: "Any currently enrolled student at an accredited university or college. AWS verifies enrollment through SheerID.",
+    q: "Who is eligible for the student rewards?",
+    a: "Any student currently enrolled at an accredited university or college is eligible. AWS verifies enrolment through SheerID.",
   },
   {
-    q: "Do I need a credit card?",
-    a: "No. Verification only needs your university email address or proof of enrollment through SheerID.",
+    q: "Is a credit card required?",
+    a: "No. Verification requires only a university email address or proof of enrolment, submitted through SheerID.",
   },
   {
     q: "How long does SheerID verification take?",
-    a: "Usually instant with a university email address. If a document review is needed, it normally finishes within 24 to 48 hours.",
+    a: "Verification with a university email address is usually immediate. Where a document review is required, it is normally completed within 24 to 48 hours.",
   },
   {
-    q: "Which exams does the voucher cover?",
-    a: "Either AWS Certified Cloud Practitioner (CLF-C02) or AWS Certified AI Practitioner (AIF-C01).",
+    q: "Which examinations does the voucher cover?",
+    a: "The voucher may be used for either the AWS Certified Cloud Practitioner (CLF-C02) or the AWS Certified AI Practitioner (AIF-C01) examination.",
   },
   {
-    q: "What if I get stuck during verification?",
-    a: "Ask in the WhatsApp group. Chapter leads and other members walk people through it.",
+    q: "What should I do if I encounter difficulties during verification?",
+    a: "Please ask in the chapter's WhatsApp group. Chapter leads and experienced members will guide you through the process.",
   },
 ];
 
@@ -74,14 +75,15 @@ export default async function CommunityPage() {
         <CornerCluster className="-z-10" />
         <Container className="grid items-center gap-10 py-[calc(var(--m)*1.5)] md:grid-cols-[1.1fr_1fr] md:py-[calc(var(--m)*2)]">
           <div className="flex flex-col gap-6">
-            <Eyebrow>MYU</Eyebrow>
+            <Eyebrow>{siteConfig.universityName}</Eyebrow>
             <h1 id="community-title" className="text-display">
-              Unlock <Hl>rewards</Hl>
+              Membership and <Hl>rewards</Hl>
             </h1>
             <p className="max-w-xl text-body text-pretty text-text-2">
-              AWS Student Builder Group is the official student-led AWS chapter on campus. We run hands-on
-              labs, certification preparation, events, and community meetups so members build together and
-              grow into cloud careers.
+              The AWS Student Builder Group is the official student-led AWS chapter at{" "}
+              {siteConfig.universityName}. The chapter organizes hands-on labs, certification preparation,
+              technical events and community meetups that help members develop the skills required for a
+              career in cloud computing.
             </p>
             <div>
               <ButtonLink
@@ -89,14 +91,14 @@ export default async function CommunityPage() {
                 iconLeft={<WhatsAppIcon className="size-5" />}
                 icon="external"
               >
-                Join Community
+                Join on WhatsApp
               </ButtonLink>
             </div>
           </div>
           <div className="mx-auto w-full max-w-md md:max-w-none">
             <Image
               src={heroCommunity}
-              alt="Illustration of an AWS swag kit: purple t-shirt, water bottle, tote bag, notebook, pen and sticker card"
+              alt="Illustration of an AWS merchandise kit: purple t-shirt, water bottle, tote bag, notebook, pen and sticker card"
               sizes="(min-width: 768px) 45vw, 90vw"
               className="h-auto w-full drop-shadow-[0_24px_48px_rgb(10_15_16/0.6)]"
               loading="eager"
@@ -113,10 +115,10 @@ export default async function CommunityPage() {
           eyebrow="AWS student rewards"
           title={
             <>
-              Claim up to <Hl>$579</Hl> of AWS rewards
+              AWS rewards worth up to <Hl>$579</Hl>
             </>
           }
-          description="Create your AWS Builder account, verify with your student email or documents, and claim AWS student rewards. No credit card."
+          description="Create an AWS Builder account, verify your student status with a university email address or supporting documents, and claim your AWS student rewards. No credit card is required."
         />
 
         {giveaway.enabled && giveaway.text ? (
@@ -140,9 +142,9 @@ export default async function CommunityPage() {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-label text-text-3">Values from the AWS student rewards program.</p>
+          <p className="text-label text-text-3">Values as published by the AWS student rewards programme.</p>
           <ButtonLink href={links.builderCenter} icon="external">
-            Claim Rewards
+            Claim your rewards
           </ButtonLink>
         </div>
       </Section>
@@ -155,10 +157,10 @@ export default async function CommunityPage() {
             size="heading"
             title={
               <>
-                Find us <Hl>online.</Hl>
+                Follow the <Hl>chapter</Hl>
               </>
             }
-            description="Event updates, study groups and giveaways land here first."
+            description="Event announcements, study groups and giveaways are published on these channels first."
           />
           <SocialLinks links={links} withLabels className="md:justify-end" />
         </div>
@@ -168,11 +170,11 @@ export default async function CommunityPage() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
           <SectionHeading
             id="questions-title"
-            eyebrow="Rewards FAQ"
+            eyebrow="Rewards · FAQ"
             size="heading"
             title={
               <>
-                <Hl>Questions</Hl>
+                Frequently asked <Hl>questions</Hl>
               </>
             }
           />

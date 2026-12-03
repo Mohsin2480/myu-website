@@ -101,21 +101,21 @@ export function EventsBrowser({
             {filtering
               ? "No events match your search"
               : tab === "upcoming"
-                ? "No upcoming events right now"
-                : "No past events yet"}
+                ? "There are no upcoming events at present"
+                : "No past events have been published yet"}
           </h2>
           <p className="max-w-prose text-body text-text-2">
             {filtering
-              ? "Try another keyword or category."
-              : "New sessions are announced in our WhatsApp community and on Meetup first. Join to hear about the next one."}
+              ? "Please try a different keyword or category."
+              : "New sessions are announced first in our WhatsApp community and on Meetup. Please join either channel to be notified of the next event."}
           </p>
           {!filtering ? (
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={whatsapp} iconLeft={<WhatsAppIcon className="size-5" />}>
-                WhatsApp Community
+                Join on WhatsApp
               </ButtonLink>
               <ButtonLink href={meetup} variant="secondary" iconLeft={<MeetupIcon className="size-5" />}>
-                Meetup
+                Join on Meetup
               </ButtonLink>
             </div>
           ) : null}

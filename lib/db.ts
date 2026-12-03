@@ -37,7 +37,10 @@ const DEFAULT_GROUP_IDS = ["mentors", "leads", "core", "members"];
 export function defaultSettings(): SiteSettings {
   return {
     announcement: { enabled: false, text: "", linkUrl: "", linkLabel: "" },
-    giveaway: { enabled: false, text: "Giveaway ended. Join our WhatsApp community for updates." },
+    giveaway: {
+      enabled: false,
+      text: "The giveaway has ended. Please join our WhatsApp community for updates.",
+    },
     contact: { email: siteConfig.email, phone: siteConfig.phone },
     links: { ...siteConfig.links },
     teamGroups: siteConfig.defaultTeamGroups.map((name, i) => ({
@@ -122,7 +125,7 @@ function sampleTeam(): TeamMember[] {
       name: "Sample Advisor",
       role: "Faculty Advisor",
       group: "mentors",
-      bio: "Placeholder card. Replace or delete it in Admin › Team.",
+      bio: "Placeholder profile. Please replace or delete it in Admin › Team.",
       order: 0,
     },
     {
@@ -131,7 +134,7 @@ function sampleTeam(): TeamMember[] {
       name: "Sample Lead",
       role: "Chapter Lead",
       group: "leads",
-      bio: "Placeholder card. Replace or delete it in Admin › Team.",
+      bio: "Placeholder profile. Please replace or delete it in Admin › Team.",
       order: 0,
     },
     {
@@ -140,7 +143,7 @@ function sampleTeam(): TeamMember[] {
       name: "Sample Builder",
       role: "Core Team",
       group: "core",
-      bio: "Placeholder card. Replace or delete it in Admin › Team.",
+      bio: "Placeholder profile. Please replace or delete it in Admin › Team.",
       order: 0,
     },
   ];

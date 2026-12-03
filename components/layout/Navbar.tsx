@@ -71,7 +71,7 @@ export function NavbarView({ meetupUrl, logo, pathname }: Props & { pathname: st
 
         <div className="flex flex-none items-center gap-1 sm:gap-2">
           <ButtonLink href={meetupUrl} size="sm" icon="arrow" className="hidden min-[360px]:inline-flex">
-            Community
+            Join us
           </ButtonLink>
           <button
             type="button"
@@ -114,7 +114,7 @@ export function NavbarView({ meetupUrl, logo, pathname }: Props & { pathname: st
           })}
           <li className="pt-4 min-[360px]:hidden">
             <ButtonLink href={meetupUrl} icon="arrow" className="w-full">
-              Community
+              Join us
             </ButtonLink>
           </li>
         </Container>

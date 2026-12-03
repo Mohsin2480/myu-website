@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { Hl, SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryBrowser } from "./GalleryBrowser";
 
-const description = "Photos from AWS Student Builder Group MYU workshops, hackathons and meetups.";
+const description = "Photographs from AWS Student Builder Group MYU workshops, hackathons and meetups.";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -31,22 +31,23 @@ export default async function GalleryPage() {
           eyebrow="Gallery"
           title={
             <>
-              Built <Hl>together.</Hl>
+              Moments from our <Hl>events</Hl>
             </>
           }
-          description="Workshops, hackathons and meetups from the MYU chapter."
+          description="Photographs from the chapter's workshops, hackathons and meetups."
         />
       </Section>
       <Section className="pt-0!">
         {items.length === 0 ? (
           <Card className="flex flex-col items-start gap-4 p-8">
             <Images aria-hidden className="size-8 text-mint" />
-            <h2 className="text-subheading">Photos are on the way</h2>
+            <h2 className="text-subheading">Photographs will be published soon</h2>
             <p className="max-w-prose text-body text-text-2">
-              Our first event photos will appear here. Follow along on Instagram in the meantime.
+              Photographs from our first events will appear here. In the meantime, please follow the chapter
+              on Instagram.
             </p>
             <ButtonLink href={links.instagram} icon="external">
-              Follow on Instagram
+              Follow us on Instagram
             </ButtonLink>
           </Card>
         ) : (

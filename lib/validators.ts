@@ -129,13 +129,13 @@ export type GalleryItem = GalleryInput & { id: string; createdAt: string };
 
 export const contactInputSchema = z.object({
   name: required("Name", 80),
-  email: z.email("Enter a valid email address.").max(120),
+  email: z.email("Please enter a valid email address.").max(120),
   subject: required("Subject", 140),
   message: z
     .string()
     .trim()
-    .min(10, "Message should be at least 10 characters.")
-    .max(4000, "Message is too long (4000 characters max)."),
+    .min(10, "Your message must be at least 10 characters long.")
+    .max(4000, "Your message is too long (maximum 4,000 characters)."),
 });
 
 export type ContactInput = z.infer<typeof contactInputSchema>;

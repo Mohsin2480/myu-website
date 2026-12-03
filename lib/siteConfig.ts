@@ -9,9 +9,9 @@ export const siteConfig = {
   universityName: "Muslim Youth University",
   universityShort: "MYU",
   description:
-    "AWS Student Builder Group at MYU — the official AWS student community. Get hands-on with Cloud & AI, prepare for AWS certifications, earn promotional cloud credits, and build real-world software with industry experts.",
+    "The official AWS student community at Muslim Youth University, offering hands-on cloud and AI labs, AWS certification preparation and sessions with industry experts.",
   footerDescription:
-    "The official student-led AWS community at Muslim Youth University. Hands-on labs, certification prep and events for every builder.",
+    "The official student-led AWS community at Muslim Youth University, offering hands-on labs, certification preparation and technical events.",
   email: "awssbgmyu@gmail.com",
   phone: "03228011414",
   links: {
