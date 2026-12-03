@@ -151,7 +151,7 @@ export function SpeakerForm({ contactEmail }: { contactEmail: string }) {
         error={errors.format}
       />
       <RadioGroup
-        label="Audience level"
+        label="Target audience level"
         name="audienceLevel"
         options={levelOptions}
         value={values.audienceLevel}

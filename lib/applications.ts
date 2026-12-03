@@ -117,7 +117,7 @@ export const speakerApplicationSchema = z.object({
   talkTitle: required("Talk title", 140),
   talkDescription: longText("Talk description", 30, 4000),
   format: z.enum(TALK_FORMATS, { message: "Please choose a format." }),
-  audienceLevel: z.enum(AUDIENCE_LEVELS, { message: "Please choose an audience level." }),
+  audienceLevel: z.enum(AUDIENCE_LEVELS, { message: "Please choose a target audience level." }),
   mode: z.enum(SESSION_MODES, { message: "Please choose a preferred mode." }),
   experience: optionalText("Past speaking experience", 2000),
 });

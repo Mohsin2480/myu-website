@@ -23,7 +23,7 @@ export async function POST(request: Request) {
         { label: "Talk title", value: d.talkTitle },
         { label: "Talk description", value: d.talkDescription, long: true },
         { label: "Format", value: talkFormatLabels[d.format] },
-        { label: "Audience level", value: audienceLevelLabels[d.audienceLevel] },
+        { label: "Target audience level", value: audienceLevelLabels[d.audienceLevel] },
         { label: "Preferred mode", value: sessionModeLabels[d.mode] },
         { label: "Past speaking experience", value: d.experience, long: true },
       ],
