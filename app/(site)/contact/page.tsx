@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import contactArt from "@/public/brand/contact.webp";
 import { getSettings } from "@/lib/data";
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
   openGraph: { url: "/contact", title: "Contact Us – AWS Student Builder Group MYU", description },
 };
 
+const inlineLink =
+  "font-semibold text-text-1 underline decoration-mint decoration-2 underline-offset-4 hover:text-mint";
+
 export default async function ContactPage() {
   const { contact, links } = await getSettings();
 
@@ -42,6 +46,17 @@ export default async function ContactPage() {
             <p className="max-w-xl text-body text-text-2">
               For enquiries about events, membership, partnerships or speaking opportunities at MYU, please
               contact us by email, telephone or WhatsApp, or use the form below.
+            </p>
+            <p className="max-w-xl text-body text-text-2">
+              To sponsor the chapter or speak at its events, please apply through the{" "}
+              <Link href="/sponsor" className={inlineLink}>
+                sponsorship form
+              </Link>{" "}
+              or the{" "}
+              <Link href="/speak" className={inlineLink}>
+                speaker form
+              </Link>
+              .
             </p>
             <ul className="flex flex-col gap-2">
               <li>

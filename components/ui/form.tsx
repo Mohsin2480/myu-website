@@ -167,6 +167,97 @@ export function Checkbox({
   );
 }
 
+/**
+ * Radio buttons styled as pills (the FilterTabs look). Native radios keep arrow-key
+ * navigation; the pill shows the focus ring of its hidden input.
+ */
+export function RadioGroup({
+  label,
+  name,
+  options,
+  value,
+  onChange,
+  hint,
+  error,
+  optional,
+  className,
+}: {
+  label: string;
+  name: string;
+  options: ReadonlyArray<{ value: string; label: string }>;
+  value: string;
+  onChange: (value: string) => void;
+  hint?: ReactNode;
+  error?: string;
+  optional?: boolean;
+  className?: string;
+}) {
+  const id = useId();
+  // The hint or error describes the whole group (aria-invalid is not valid on a radio).
+  // data-invalid lets the form move focus to the first radio of an invalid group.
+  return (
+    <fieldset className={className} aria-describedby={describedBy(id, hint, error)}>
+      <legend className="mb-2 text-label font-semibold text-text-1">
+        {label}
+        {optional ? <span className="font-normal text-text-3"> (optional)</span> : null}
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const checked = value === o.value;
+          return (
+            <label
+              key={o.value}
+              className={cn(
+                "inline-flex min-h-11 cursor-pointer items-center rounded-pill border-2 px-4 t-label tracking-[0.16em] transition-colors duration-150",
+                "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-mint",
+                checked
+                  ? "border-mint bg-mint text-ink"
+                  : error
+                    ? "border-text-1 text-text-1 hover:bg-surface-2"
+                    : "border-line-divider text-text-2 hover:border-text-1 hover:text-text-1",
+              )}
+            >
+              <input
+                type="radio"
+                name={name}
+                value={o.value}
+                checked={checked}
+                onChange={() => onChange(o.value)}
+                data-invalid={error ? "true" : undefined}
+                className="sr-only"
+              />
+              {o.label}
+            </label>
+          );
+        })}
+      </div>
+      {hint && !error ? (
+        <p id={`${id}-hint`} className="mt-2 text-label text-text-3">
+          {hint}
+        </p>
+      ) : null}
+      {error ? (
+        <p id={`${id}-error`} className="mt-2 flex items-center gap-2 text-label font-semibold text-text-1">
+          <span aria-hidden className="inline-block size-2 flex-none rounded-bar bg-mint" />
+          {error}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
+/** Spam trap: off-screen, hidden from assistive tech and the tab order. Bots fill it in. */
+export function Honeypot({ name }: { name: string }) {
+  return (
+    <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <label>
+        Extra information
+        <input type="text" name={name} tabIndex={-1} autoComplete="off" defaultValue="" />
+      </label>
+    </div>
+  );
+}
+
 /** Form-level status message (success or error), announced to screen readers. */
 export function FormStatus({ tone, children }: { tone: "success" | "error"; children: ReactNode }) {
   return (

@@ -36,6 +36,8 @@ export const navItems = [
   { href: "/events", label: "Events" },
   { href: "/team", label: "Team" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/sponsor", label: "Sponsor" },
+  { href: "/speak", label: "Speak" },
   { href: "/contact", label: "Contact us" },
 ] as const;
 

@@ -50,8 +50,8 @@ export function NavbarView({ meetupUrl, logo, pathname }: Props & { pathname: st
           <span className="sr-only">, home</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-4">
             {navItems.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -75,7 +75,7 @@ export function NavbarView({ meetupUrl, logo, pathname }: Props & { pathname: st
           </ButtonLink>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-tag text-text-1 lg:hidden"
+            className="grid size-11 place-items-center rounded-tag text-text-1 xl:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpenOn(open ? null : pathname)}
@@ -90,7 +90,7 @@ export function NavbarView({ meetupUrl, logo, pathname }: Props & { pathname: st
         id={menuId}
         aria-label="Main mobile"
         hidden={!open}
-        className="border-t-[1.5px] border-line-cell bg-bg lg:hidden"
+        className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t-[1.5px] border-line-cell bg-bg xl:hidden"
       >
         <Container as="ul" className="flex flex-col py-4">
           {navItems.map((item) => {

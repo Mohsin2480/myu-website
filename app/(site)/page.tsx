@@ -86,6 +86,21 @@ const faqs = [
   },
 ];
 
+const involvement = [
+  {
+    title: "Sponsor the chapter",
+    body: "Support workshops, hackathons and certification preparation, and connect your organization with motivated student talent.",
+    href: "/sponsor",
+    action: "Become a sponsor",
+  },
+  {
+    title: "Speak at our events",
+    body: "Share your experience with students through a talk, a hands-on workshop or a panel discussion, in person or online.",
+    href: "/speak",
+    action: "Apply to speak",
+  },
+];
+
 function JoinButtons({ meetup, whatsapp, center }: { meetup: string; whatsapp: string; center?: boolean }) {
   return (
     <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
@@ -273,6 +288,33 @@ export default async function HomePage() {
           />
           <Accordion items={faqs} />
         </div>
+      </Section>
+
+      {/* ---------- get involved: sponsor and speak (continues the FAQ band) ---------- */}
+      <Section tone="deep" labelledBy="involved-title" className="pt-0!">
+        <SectionHeading
+          id="involved-title"
+          eyebrow="Get involved"
+          title={
+            <>
+              Support the <Hl>chapter</Hl>
+            </>
+          }
+          description={`Organizations and professionals can support students at ${siteConfig.universityName} by sponsoring the chapter or by speaking at its events.`}
+        />
+        <ul className="mt-[var(--m)] grid gap-4 md:grid-cols-2">
+          {involvement.map((c) => (
+            <li key={c.href}>
+              <Card className="flex h-full flex-col items-start gap-4 p-6 md:p-8">
+                <h3 className="text-subheading text-text-1">{c.title}</h3>
+                <p className="text-body text-text-2">{c.body}</p>
+                <ButtonLink href={c.href} variant="secondary" icon="arrow" className="mt-auto">
+                  {c.action}
+                </ButtonLink>
+              </Card>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* ---------- final CTA ---------- */}

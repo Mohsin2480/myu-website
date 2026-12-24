@@ -95,9 +95,22 @@ Messages sent from the Contact page land in **Inbox**.
 
 The site doesn't send email notifications, so check the inbox regularly. The dashboard shows the unread count.
 
+## Sponsor and speaker applications
+
+The **Sponsor** (`/sponsor`) and **Speak** (`/speak`) pages have their own application forms. These applications do not appear in the admin **Inbox**. Each one:
+
+- is emailed to **awssbgmyu@gmail.com**, with a subject such as "Sponsorship application: Company (Venue)" or "Speaker application: Talk title (Name)". Click **Reply** in Gmail to answer the applicant directly.
+- is added as a new row to the chapter's Google Sheet, on the **Sponsors** or **Speakers** tab. You can add your own columns, for example "Status" or "Notes", to track each application.
+
+Setting this up (Resend, the Google Sheet and Vercel) is described in the README, section "Sponsor and speaker applications".
+
+**Changing the text on the Sponsor and Speak pages:** the four "Ways to support us" cards and the lists beside the page headings are placeholder text. They are not in the admin panel. Edit the `ways`, `reasons` and `formats` lists at the top of `app/(site)/sponsor/page.tsx` and `app/(site)/speak/page.tsx` (on GitHub: open the file, click the pencil icon, change the text between the quotes and commit). Vercel publishes the change in a few minutes.
+
 ## If something goes wrong
 
 - **"Database is not configured"** when saving: the Upstash Redis integration isn't connected in Vercel. See the README, "Deploy to Vercel", step 2.
 - **"Uploads are off until Vercel Blob is connected"**: connect a public Blob store with a read-write token (README step 3), then redeploy.
 - **A change doesn't show on the site:** refresh the page. If it still doesn't appear after a minute, check that the item is published or visible.
 - **Forgot the password:** someone with access to the Vercel project can set a new `ADMIN_PASSWORD` and redeploy.
+- **Sponsor or speaker forms say "Applications cannot be received online at the moment":** neither Resend nor the Google Sheet is set up in Vercel. Follow the README section "Sponsor and speaker applications" and redeploy.
+- **Applications reach the sheet but not Gmail (or the other way round):** in Vercel open **Logs** and search for `[applications]`; the message names the part that failed. The most common causes are a Resend account that was not created with awssbgmyu@gmail.com, and a script `SECRET` that does not match `GOOGLE_SHEETS_WEBHOOK_SECRET`.
