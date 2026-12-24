@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getPublishedEvents } from "@/lib/data";
+import { getPublishedEvents, getVisibleTeam } from "@/lib/data";
+import { teamProfilePath } from "@/lib/format";
 import { getSiteUrl, navItems } from "@/lib/siteConfig";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const events = await getPublishedEvents();
+  const [events, team] = await Promise.all([getPublishedEvents(), getVisibleTeam()]);
   return [
     ...navItems.map((n) => ({
       url: `${base}${n.href === "/" ? "" : n.href}`,
@@ -17,5 +18,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
+    ...team.flatMap((g) =>
+      g.members
+        .filter((m) => !m.isSample)
+        .map((m) => ({
+          url: `${base}${teamProfilePath(g.name, m.slug)}`,
+          changeFrequency: "monthly" as const,
+          priority: 0.4,
+        })),
+    ),
   ];
 }

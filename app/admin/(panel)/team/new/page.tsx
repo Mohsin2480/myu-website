@@ -3,6 +3,7 @@ import { AdminHeader } from "@/components/admin/AdminHeader";
 import { TeamForm } from "@/components/admin/TeamForm";
 import { requireAdmin } from "@/lib/auth";
 import { getUploadMode } from "@/lib/blob";
+import { getSiteUrl } from "@/lib/siteConfig";
 import { listTeam, readSettings } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Add team member" };
@@ -20,6 +21,7 @@ export default async function NewTeamMemberPage() {
         groups={settings.teamGroups}
         uploadMode={getUploadMode()}
         nextOrder={team.reduce((m, t) => Math.max(m, t.order), -1) + 1}
+        siteUrl={getSiteUrl()}
       />
     </>
   );

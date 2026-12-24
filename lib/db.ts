@@ -1,4 +1,5 @@
 import "server-only";
+import { slugify } from "./format";
 import { getStore } from "./store";
 import { siteConfig } from "./siteConfig";
 import type {
@@ -107,8 +108,12 @@ export async function deleteEvent(id: string) {
 
 /* ---------- team ---------- */
 
+/** Members saved before profile links existed get a slug from their name. */
+const withSlug = (m: TeamMember): TeamMember => ({ ...m, slug: m.slug || slugify(m.name) });
+
 function sampleTeam(): TeamMember[] {
   const base = {
+    slug: "",
     photoUrl: "",
     photoBlur: "",
     linkedin: "",
@@ -160,11 +165,12 @@ export async function listTeam(): Promise<TeamMember[]> {
       await store.set(K.teamSeeded, true);
     }
   }
-  return all.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+  return all.map(withSlug).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 }
 
 export async function getTeamMember(id: string) {
-  return getStore().hget<TeamMember>(K.team, id);
+  const m = await getStore().hget<TeamMember>(K.team, id);
+  return m ? withSlug(m) : null;
 }
 
 export async function saveTeamMember(input: TeamInput, id?: string): Promise<TeamMember> {

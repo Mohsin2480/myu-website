@@ -71,6 +71,19 @@ export async function getVisibleTeam() {
   return groups;
 }
 
+/** A visible member by profile slug, with the group they are shown under on /team. */
+export async function getVisibleTeamMember(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.team, TAGS.settings);
+  const [members, settings] = await Promise.all([db.listTeam(), db.readSettings()]);
+  const member = members.find((m) => m.isVisible && m.slug === slug);
+  if (!member) return null;
+  // Same rule as getVisibleTeam: a member of a removed group shows under the last group.
+  const group = settings.teamGroups.find((g) => g.id === member.group) ?? settings.teamGroups.at(-1);
+  return { member, groupName: group?.name ?? "Team" };
+}
+
 export async function getVisibleGallery() {
   "use cache";
   cacheLife("hours");

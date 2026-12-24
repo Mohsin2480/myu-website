@@ -64,6 +64,15 @@ The site ships with three cards marked **SAMPLE**. Edit them into real people, o
 
 On the Team list, use the arrows to change the order within a group, and **Hide/Show** to take someone off the page without deleting them.
 
+### Profile pages and QR codes
+
+Every visible member has their own page with their photo, role, bio and links, for example `/team/core-team/muhammad-abdullah`. Clicking a card on the Team page opens it.
+
+- The **Profile link** field in the member form sets the last part of the address. It fills in from the name; you can shorten it.
+- The full address is shown under the field. Copy it from there when you make a QR code for a printed card.
+- Don't change the profile link after cards are printed: the old QR codes would stop working. Renaming a group or moving someone to another group is fine, as the old address forwards to the new one.
+- Hidden members' pages show "not found" until you show them again.
+
 To rename, reorder, add or remove groups, go to **Settings → Team groups**. A group can only be removed once nobody is in it.
 
 ## Change the announcement banner
