@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Users } from "lucide-react";
 import { getSettings, getVisibleTeam } from "@/lib/data";
+import { teamProfilePath } from "@/lib/format";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
@@ -65,7 +66,7 @@ export default async function TeamPage() {
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                   {group.members.map((m) => (
                     <li key={m.id}>
-                      <TeamCard member={m} />
+                      <TeamCard member={m} href={teamProfilePath(group.name, m.slug)} />
                     </li>
                   ))}
                 </ul>

@@ -4,6 +4,7 @@ import { AdminHeader } from "@/components/admin/AdminHeader";
 import { TeamForm } from "@/components/admin/TeamForm";
 import { requireAdmin } from "@/lib/auth";
 import { getUploadMode } from "@/lib/blob";
+import { getSiteUrl } from "@/lib/siteConfig";
 import { getTeamMember, readSettings } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Edit team member" };
@@ -24,6 +25,7 @@ export default async function EditTeamMemberPage({ params }: PageProps<"/admin/t
         groups={settings.teamGroups}
         uploadMode={getUploadMode()}
         nextOrder={member.order}
+        siteUrl={getSiteUrl()}
       />
     </>
   );

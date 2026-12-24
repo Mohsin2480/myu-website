@@ -94,6 +94,11 @@ export function slugify(input: string) {
     .slice(0, 80);
 }
 
+/** Public profile path of a team member, e.g. `/team/core-team/muhammad-abdullah`. */
+export function teamProfilePath(groupName: string, memberSlug: string) {
+  return `/team/${slugify(groupName) || "team"}/${memberSlug}`;
+}
+
 export const modeLabel: Record<string, string> = {
   "in-person": "In person",
   online: "Online",

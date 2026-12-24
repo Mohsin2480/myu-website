@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { deleteBlobs } from "@/lib/blob";
 import { TAGS } from "@/lib/data";
 import * as db from "@/lib/db";
+import { slugify } from "@/lib/format";
 import { fieldErrors, teamInputSchema } from "@/lib/validators";
 import { failure, type ActionResult } from "./result";
 
@@ -16,8 +17,23 @@ export async function saveTeamMemberAction(id: string | null, input: unknown): P
   }
   try {
     const before = id ? await db.getTeamMember(id) : null;
+    const taken = new Set((await db.listTeam()).filter((m) => m.id !== id).map((m) => m.slug));
+    let slug = parsed.data.slug;
+    if (slug && taken.has(slug)) {
+      return {
+        ok: false,
+        message: "Another team member already uses this profile link.",
+        errors: { slug: "Profile link already in use." },
+      };
+    }
+    if (!slug) {
+      // Two people with the same name get muhammad-ali, muhammad-ali-2, ...
+      const base = slugify(parsed.data.name) || "member";
+      slug = base;
+      for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+    }
     // Editing a sample card turns it into a real one.
-    const saved = await db.saveTeamMember({ ...parsed.data, isSample: false }, id ?? undefined);
+    const saved = await db.saveTeamMember({ ...parsed.data, slug, isSample: false }, id ?? undefined);
     if (before && before.photoUrl !== saved.photoUrl) await deleteBlobs([before.photoUrl]);
     updateTag(TAGS.team);
     return { ok: true, message: id ? "Team member updated." : "Team member added.", id: saved.id };

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Mail } from "lucide-react";
 import mark from "@/public/brand/mark.png";
 import type { TeamMember } from "@/lib/validators";
@@ -6,11 +7,14 @@ import { Badge } from "./Badge";
 import { Card } from "./Card";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./icons";
 
+/** `href` makes the whole card open the member's profile page; social links stay clickable on top. */
 export function TeamCard({
   member,
+  href,
   headingLevel: H = "h3",
 }: {
   member: TeamMember;
+  href?: string;
   headingLevel?: "h3" | "h4";
 }) {
   const socials = [
@@ -21,7 +25,7 @@ export function TeamCard({
   ].filter(Boolean) as Array<{ href: string; label: string; Icon: typeof LinkedInIcon }>;
 
   return (
-    <Card as="article" className="flex h-full flex-col overflow-hidden">
+    <Card as="article" interactive={Boolean(href)} className="flex h-full flex-col overflow-hidden">
       <div className="relative aspect-square overflow-hidden border-b-[1.5px] border-line-cell bg-bg-deep">
         {member.photoUrl ? (
           <Image
@@ -46,11 +50,20 @@ export function TeamCard({
         ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <H className="text-subheading text-text-1">{member.name}</H>
+        <H className="text-subheading text-text-1">
+          {href ? (
+            // The ::after layer stretches the link over the whole card.
+            <Link href={href} className="after:absolute after:inset-0 hover:underline">
+              {member.name}
+            </Link>
+          ) : (
+            member.name
+          )}
+        </H>
         <p className="t-label text-text-2">{member.role}</p>
         {member.bio ? <p className="text-label leading-normal text-text-2">{member.bio}</p> : null}
         {socials.length ? (
-          <ul className="mt-auto flex gap-1 pt-2">
+          <ul className="relative z-10 mt-auto flex gap-1 pt-2">
             {socials.map(({ href, label, Icon }) => (
               <li key={label}>
                 <a

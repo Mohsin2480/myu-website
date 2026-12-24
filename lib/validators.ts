@@ -93,6 +93,8 @@ export const teamInputSchema = z.object({
   name: required("Name", 80),
   role: required("Role", 80),
   group: required("Group", 60),
+  /** Last part of the profile link (/team/<group>/<slug>). Empty = generated from the name. */
+  slug: z.union([z.literal(""), slugRule]).default(""),
   photoUrl: optionalImageUrl,
   photoBlur: blurDataUrl,
   bio: trimmed(400).default(""),

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { saveTeamMemberAction } from "@/app/admin/_actions/team";
 import type { UploadMode } from "@/lib/blob";
+import { slugify, teamProfilePath } from "@/lib/format";
 import type { TeamInput, TeamMember } from "@/lib/validators";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -17,17 +18,21 @@ export function TeamForm({
   groups,
   uploadMode,
   nextOrder,
+  siteUrl,
 }: {
   member?: TeamMember;
   groups: Array<{ id: string; name: string }>;
   uploadMode: UploadMode;
   nextOrder: number;
+  /** Absolute site URL, so admins can copy the full profile link for QR codes. */
+  siteUrl: string;
 }) {
   const router = useRouter();
   const [f, setF] = useState<TeamInput>(() => ({
     name: member?.name ?? "",
     role: member?.role ?? "",
     group: member?.group ?? groups[0]?.id ?? "",
+    slug: member?.slug ?? "",
     photoUrl: member?.photoUrl ?? "",
     photoBlur: member?.photoBlur ?? "",
     bio: member?.bio ?? "",
@@ -39,6 +44,8 @@ export function TeamForm({
     isVisible: member?.isVisible ?? true,
     isSample: false,
   }));
+  // New members follow their name until the link is edited; saved links never change on their own.
+  const [slugTouched, setSlugTouched] = useState(Boolean(member));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
   const { pending, run } = useAction();
@@ -46,7 +53,7 @@ export function TeamForm({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const res = await run(() => saveTeamMemberAction(member?.id ?? null, f), {
+    const res = await run(() => saveTeamMemberAction(member?.id ?? null, { ...f, slug: slugify(f.slug) }), {
       onSuccess: () => router.push("/admin/team"),
     });
     setErrors(!res.ok && res.errors ? res.errors : {});
@@ -68,7 +75,10 @@ export function TeamForm({
               value={f.name}
               maxLength={80}
               error={errors.name}
-              onChange={(e) => set("name", e.target.value)}
+              onChange={(e) => {
+                const name = e.target.value;
+                setF((p) => ({ ...p, name, slug: slugTouched ? p.slug : slugify(name) }));
+              }}
             />
             <Input
               label="Role / position"
@@ -102,6 +112,28 @@ export function TeamForm({
               onChange={(e) => set("order", Number(e.target.value))}
             />
           </div>
+          <Input
+            label="Profile link"
+            value={f.slug}
+            maxLength={80}
+            error={errors.slug}
+            hint={
+              <>
+                <span className="t-data break-all text-text-2">
+                  {siteUrl}
+                  {teamProfilePath(groups.find((g) => g.id === f.group)?.name ?? "", f.slug || "your-name")}
+                </span>
+                <br />
+                Use this link for QR codes. Changing it later breaks codes that are already printed.
+              </>
+            }
+            onChange={(e) => {
+              setSlugTouched(true);
+              // Keep a trailing dash while typing ("muhammad-"); tidy it up on blur.
+              set("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"));
+            }}
+            onBlur={() => set("slug", slugify(f.slug))}
+          />
           <Textarea
             label="Short bio"
             optional
