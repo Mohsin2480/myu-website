@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Users } from "lucide-react";
 import { getSettings, getVisibleTeam } from "@/lib/data";
-import { teamProfilePath } from "@/lib/format";
+import { buildIdCards, groupIntoRods } from "@/lib/teamCards";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { Hl, SectionHeading } from "@/components/ui/SectionHeading";
-import { TeamCard } from "@/components/ui/TeamCard";
+import { IdCard, IdCardRack } from "@/components/ui/IdCard";
+import { LanyardDefs } from "@/components/ui/Lanyard";
 
 const description =
   "The faculty advisors, chapter leads, core team members and volunteers of the AWS Student Builder Group MYU.";
@@ -20,7 +21,9 @@ export const metadata: Metadata = {
 
 export default async function TeamPage() {
   const [groups, { links }] = await Promise.all([getVisibleTeam(), getSettings()]);
-  const withMembers = groups.filter((g) => g.members.length > 0);
+  // One flat, ordered list of cards (leader first, then Core Team, then the other groups).
+  const cards = buildIdCards(groups);
+  const rods = groupIntoRods(cards);
 
   return (
     <>
@@ -39,8 +42,8 @@ export default async function TeamPage() {
         />
       </Section>
 
-      <Section className="pt-0!">
-        {withMembers.length === 0 ? (
+      <Section className="idc-scope pt-0!">
+        {cards.length === 0 ? (
           <Card className="flex flex-col items-start gap-4 p-8">
             <Users aria-hidden className="size-8 text-mint" />
             <h2 className="text-subheading">The team will be announced soon</h2>
@@ -53,23 +56,22 @@ export default async function TeamPage() {
             </ButtonLink>
           </Card>
         ) : (
-          <div className="flex flex-col gap-[calc(var(--m)*1.25)]">
-            {withMembers.map((group) => (
-              <section key={group.id} aria-labelledby={`group-${group.id}`}>
+          <div className="flex flex-col gap-[calc(var(--m)*1.5)]">
+            <LanyardDefs />
+            {rods.map((rod) => (
+              <section key={rod.id} aria-labelledby={`rod-${rod.id}`}>
                 <h2
-                  id={`group-${group.id}`}
-                  className="mb-6 flex items-center gap-3 border-b-[1.5px] border-line-divider pb-3 t-label text-text-2"
+                  id={`rod-${rod.id}`}
+                  className="mb-12 flex items-center gap-3 border-b-[1.5px] border-line-divider pb-3 t-label text-text-2"
                 >
-                  {group.name}
-                  <span className="t-data text-text-3">{String(group.members.length).padStart(2, "0")}</span>
+                  {rod.title}
+                  <span className="t-data text-text-3">{String(rod.cards.length).padStart(2, "0")}</span>
                 </h2>
-                <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                  {group.members.map((m) => (
-                    <li key={m.id}>
-                      <TeamCard member={m} href={teamProfilePath(group.name, m.slug)} />
-                    </li>
+                <IdCardRack>
+                  {rod.cards.map((card) => (
+                    <IdCard key={card.key} card={card} index={cards.indexOf(card)} />
                   ))}
-                </ul>
+                </IdCardRack>
               </section>
             ))}
           </div>
