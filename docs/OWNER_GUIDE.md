@@ -64,9 +64,19 @@ The site ships with three cards marked **SAMPLE**. Edit them into real people, o
 
 On the Team list, use the arrows to change the order within a group, and **Hide/Show** to take someone off the page without deleting them.
 
+### How the Team page shows members
+
+Each member appears as an ID card hanging from a rod. The page builds the cards from the members you add here, so a new member is a new card; there is nothing to change in code.
+
+- **Leader first:** anyone whose role is exactly "Leader", "Lead", "Chapter Lead", "Chapter Leader" or "Co-Lead" hangs on a separate rod at the top. Roles such as "Design Lead" stay with their group.
+- **Order of the other rods:** Core Team next, then the remaining groups in the order set in **Settings → Team groups**.
+- **Card text:** the group name is the small label, then the name (first word bold), then the role.
+- **Member IDs** (MYU-001, MYU-002, …) are numbered in the order the cards appear, so they change when you add, hide or reorder people. Sample cards show "SAMPLE" instead.
+- **Photos:** a cut-out portrait (a PNG with a transparent background) looks best, because the green glow and grid show around the person. A normal photo also works: its edges fade into the card. Without a photo, the card shows the person's initials.
+
 ### Profile pages and QR codes
 
-Every visible member has their own page with their photo, role, bio and links, for example `/team/core-team/muhammad-abdullah`. Clicking a card on the Team page opens it.
+Every visible member has their own page with their photo, role, bio and links, for example `/team/core-team/muhammad-abdullah`. Clicking a member's name on the Team page opens it.
 
 - The **Profile link** field in the member form sets the last part of the address. It fills in from the name; you can shorten it.
 - The full address is shown under the field. Copy it from there when you make a QR code for a printed card.

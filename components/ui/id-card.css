@@ -1,0 +1,652 @@
+/*
+ * Team page: ID cards hanging from rods by lanyards.
+ * Loaded only by components/ui/IdCard.tsx, so it ships with the Team page alone.
+ * Motion uses transform and opacity only and is switched off for prefers-reduced-motion.
+ */
+
+.idc-scope {
+  --idc-green: #2ee68a;
+  --idc-teal: #1fc0ad;
+  --idc-card-top: #192123;
+  --idc-card-bottom: #101618;
+  --idc-line: rgb(242 245 244 / 0.1);
+  --idc-rod-y: 14px; /* rod centre, measured from the top of each slot (the pivot) */
+  --idc-card-y: 186px; /* card top, where the hook sits in the card's slot */
+}
+
+/* ---------- rack: one grid per group, one rod per row ---------- */
+
+.idc-rack {
+  container-type: inline-size;
+}
+
+/* Twice as many tracks as cards per row, so a short last row can be centred by half a card. */
+.idc-grid {
+  --tracks: 2;
+  --idc-gap: 2rem;
+  --idc-overhang: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
+  column-gap: var(--idc-gap);
+  row-gap: 4.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.idc-slot {
+  --l: 0; /* 1 = first card of its row (rod starts here) */
+  --r: 0; /* 1 = last card of its row (rod ends here) */
+  position: relative;
+  grid-column: span 2;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* 1 per row on phones */
+@container (width < 520px) {
+  .idc-slot {
+    --l: 1;
+    --r: 1;
+  }
+}
+
+/* 2 per row on tablets */
+@container (520px <= width < 860px) {
+  .idc-grid {
+    --tracks: 4;
+  }
+  .idc-slot:nth-child(2n + 1) {
+    --l: 1;
+  }
+  .idc-slot:nth-child(2n),
+  .idc-slot:last-child {
+    --r: 1;
+  }
+  .idc-slot:nth-child(2n + 1):last-child {
+    grid-column: 2 / span 2;
+  }
+}
+
+/* 3 per row on small desktops */
+@container (860px <= width < 1100px) {
+  .idc-grid {
+    --tracks: 6;
+    --idc-gap: 2.5rem;
+    --idc-overhang: 1.25rem;
+  }
+  .idc-slot:nth-child(3n + 1) {
+    --l: 1;
+  }
+  .idc-slot:nth-child(3n),
+  .idc-slot:last-child {
+    --r: 1;
+  }
+  .idc-slot:nth-child(3n + 1):nth-last-child(1) {
+    grid-column: 3 / span 2;
+  }
+  .idc-slot:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+}
+
+/* 4 per row on wide screens */
+@container (width >= 1100px) {
+  .idc-grid {
+    --tracks: 8;
+    --idc-gap: 3rem;
+    --idc-overhang: 1.25rem;
+  }
+  .idc-slot:nth-child(4n + 1) {
+    --l: 1;
+  }
+  .idc-slot:nth-child(4n),
+  .idc-slot:last-child {
+    --r: 1;
+  }
+  .idc-slot:nth-child(4n + 1):nth-last-child(1) {
+    grid-column: 4 / span 2;
+  }
+  .idc-slot:nth-child(4n + 1):nth-last-child(2) {
+    grid-column: 3 / span 2;
+  }
+  .idc-slot:nth-child(4n + 1):nth-last-child(3) {
+    grid-column: 2 / span 2;
+  }
+}
+
+/* ---------- rod: each card draws its stretch, the row's first and last add the end caps ---------- */
+
+.idc-rod {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--idc-rod-y) - 6px);
+  left: calc(-1 * (var(--idc-gap) / 2 * (1 - var(--l)) + var(--idc-overhang) * var(--l)));
+  right: calc(-1 * (var(--idc-gap) / 2 * (1 - var(--r)) + var(--idc-overhang) * var(--r)));
+  height: 22px; /* 12 px rod + 10 px soft shadow on the wall */
+  pointer-events: none;
+  background:
+    /* brushed streaks along the rod */
+    repeating-linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.07) 0 0.5px,
+        transparent 0.5px 1.5px,
+        rgb(0 0 0 / 0.06) 1.5px 2px,
+        transparent 2px 3px
+      )
+      0 0 / 100% 12px no-repeat,
+    /* cylinder shading */
+    linear-gradient(180deg, #5a6461 0%, #d3dad8 24%, #f2f5f4 36%, #a3adaa 56%, #5a6461 80%, #2b3331 100%) 0
+      0 / 100% 12px no-repeat,
+    /* shadow on the wall */ linear-gradient(180deg, rgb(0 0 0 / 0.38), transparent) 0 12px / 100% 10px
+      no-repeat;
+}
+
+.idc-rod::before,
+.idc-rod::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 12px;
+  height: 18px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.25), transparent 40%, transparent 60%, rgb(0 0 0 / 0.25)),
+    linear-gradient(180deg, #4d5654 0%, #c9d1cf 26%, #e8edeb 38%, #8f9a97 60%, #3f4846 84%, #252c2b 100%);
+}
+.idc-rod::before {
+  left: -2px;
+  opacity: var(--l);
+}
+.idc-rod::after {
+  right: -2px;
+  opacity: var(--r);
+}
+
+/* ---------- hanging assembly: lanyard + card move together around the rod ---------- */
+
+.idc-hanger {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 18.5rem);
+  transform-origin: 50% var(--idc-rod-y);
+}
+
+.idc-swing {
+  position: relative;
+  padding-top: var(--idc-card-y); /* room for the lanyard; padding, so it can't collapse */
+  transform-origin: 50% var(--idc-rod-y);
+  pointer-events: none; /* only the card starts a swing */
+}
+
+.idc-lanyard {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 140px;
+  height: 212px;
+  margin-left: -70px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.idc-strap-text {
+  font-family: var(--font-sans, "Noto Sans", system-ui, sans-serif);
+  font-size: 6.4px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  fill: rgb(179 191 188 / 0.72);
+}
+
+.idc-stripe {
+  fill: none;
+  stroke: var(--idc-green);
+  stroke-width: 0.8;
+  opacity: 0.85;
+}
+
+.idc-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- card ---------- */
+
+.idc-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 5; /* grows taller if a long name needs more room */
+  border: 1px solid var(--idc-line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--idc-card-top) 0%, var(--idc-card-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 30px 50px -24px rgb(0 0 0 / 0.8),
+    0 10px 20px -12px rgb(0 0 0 / 0.55);
+  overflow: clip;
+  pointer-events: auto;
+}
+
+/* The slot the hook passes through: a hole showing the wall behind. */
+.idc-hole {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 50%;
+  width: 27%;
+  height: 12px;
+  margin-left: -13.5%;
+  border-radius: 6px;
+  background: var(--color-bg, #0f1517);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.7),
+    0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* Pixel cells in the top-right corner. */
+.idc-cells {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 6.5cqw);
+  grid-auto-rows: 6.5cqw;
+  background-image:
+    linear-gradient(90deg, var(--idc-line) 1px, transparent 1px),
+    linear-gradient(0deg, var(--idc-line) 1px, transparent 1px);
+  background-size: 6.5cqw 6.5cqw;
+  background-position: 0 100%;
+}
+.idc-cells > span:nth-child(1) {
+  grid-area: 1 / 2;
+  background: rgb(242 245 244 / 0.04);
+}
+.idc-cells > span:nth-child(2) {
+  grid-area: 1 / 3;
+  background: var(--idc-green);
+}
+.idc-cells > span:nth-child(3) {
+  grid-area: 2 / 2;
+  background: linear-gradient(135deg, var(--idc-green), var(--idc-teal));
+}
+
+/* Portrait: faint grid + soft green glow behind, fading into the card at the bottom. */
+.idc-portrait {
+  position: absolute;
+  z-index: 0;
+  top: 11cqw;
+  left: 0;
+  right: 0;
+  height: 120cqw;
+}
+.idc-portrait::before,
+.idc-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.idc-portrait::before {
+  background-image:
+    linear-gradient(rgb(68 90 87 / 0.32) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(68 90 87 / 0.32) 1px, transparent 1px);
+  background-size: 7cqw 7cqw;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 62% 52% at 50% 36%, #000 0%, transparent 100%);
+}
+.idc-portrait::after {
+  background: radial-gradient(
+    circle at 50% 34%,
+    rgb(46 230 138 / 0.2) 0%,
+    rgb(46 230 138 / 0.07) 28%,
+    transparent 56%
+  );
+}
+.idc-photo {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  mask-image:
+    linear-gradient(180deg, #000 0%, #000 56%, transparent 94%),
+    linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
+}
+.idc-photo img {
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.idc-initials {
+  position: absolute;
+  z-index: 1;
+  top: 12cqw;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 42cqw;
+  aspect-ratio: 1;
+  margin-left: -21cqw;
+  border: 1px solid rgb(46 230 138 / 0.35);
+  border-radius: 50%;
+  background: rgb(15 21 23 / 0.6);
+  color: var(--color-text-1, #f2f5f4);
+  font-size: 15.5cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Keeps the text readable over the lower part of the photo. */
+.idc-scrim {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72%;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    var(--idc-card-bottom) 0%,
+    var(--idc-card-bottom) 40%,
+    rgb(16 22 24 / 0.86) 60%,
+    rgb(16 22 24 / 0) 100%
+  );
+}
+
+.idc-tag {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--idc-green);
+  color: var(--color-ink, #0a0f10);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Space reserved for the face before the text block starts. */
+.idc-space {
+  flex: 1 0 72cqw;
+}
+
+.idc-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 0 8cqw 7.5cqw;
+}
+
+.idc-team {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  margin: 0;
+  color: var(--color-text-2, #b3bfbc);
+  font-size: max(0.6875rem, 4cqw);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.idc-team::before {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: max(2px, 0.9cqw);
+  border-radius: 2px;
+  background: var(--idc-green);
+}
+
+.idc-name {
+  margin: 2.8cqw 0 0;
+  color: var(--color-text-1, #f2f5f4);
+  font-size: clamp(1.375rem, 10.5cqw, 2.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-wrap: balance;
+}
+.idc-name a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.idc-name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--idc-green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.idc-first {
+  display: block;
+  font-weight: 800;
+}
+.idc-last {
+  display: block;
+  font-weight: 400;
+}
+
+.idc-role {
+  margin: 2.6cqw 0 0;
+  color: var(--idc-green);
+  font-size: clamp(0.9375rem, 5.8cqw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.idc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2cqw;
+  margin: 4cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+.idc-link {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--idc-line);
+  border-radius: 10px;
+  background: rgb(242 245 244 / 0.03);
+  color: var(--color-text-2, #b3bfbc);
+}
+.idc-link:hover {
+  border-color: rgb(46 230 138 / 0.5);
+  color: var(--idc-green);
+}
+.idc-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.idc-divider {
+  height: 1px;
+  margin: 5cqw 0 4.5cqw;
+  border: 0;
+  background: var(--idc-line);
+}
+
+.idc-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+.idc-org {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  min-width: 0;
+}
+.idc-chip {
+  flex: none;
+  width: max(22px, 10cqw);
+  height: auto;
+}
+.idc-org-name {
+  color: var(--color-text-1, #f2f5f4);
+  font-size: max(0.6875rem, 3.5cqw);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.idc-org-name b {
+  color: var(--idc-green);
+  font-weight: 600;
+}
+.idc-id {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono, "Source Code Pro", ui-monospace, monospace);
+  text-align: right;
+}
+.idc-id-key {
+  display: block;
+  color: var(--color-text-3, #8c9a97);
+  font-size: max(0.625rem, 3cqw);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+.idc-id-value {
+  display: block;
+  color: var(--color-text-2, #b3bfbc);
+  font-size: max(0.75rem, 4.4cqw);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Light sweep shown while the card swings. */
+.idc-glare {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 36%,
+    rgb(255 255 255 / 0.06) 45%,
+    rgb(255 255 255 / 0.11) 50%,
+    rgb(255 255 255 / 0.06) 55%,
+    transparent 64%
+  );
+  transform: translateX(-100%);
+}
+
+/* ---------- motion ---------- */
+
+@keyframes idc-rod-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Drops in, then a damped swing: each peak is half a period after the last. */
+@keyframes idc-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.875rem) rotate(calc(var(--dir) * -1.2deg));
+    animation-timing-function: cubic-bezier(0.25, 0.7, 0.35, 1);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) rotate(calc(var(--dir) * 2.4deg));
+    animation-timing-function: ease-in-out;
+  }
+  42% {
+    transform: translateY(0) rotate(calc(var(--dir) * -1.4deg));
+    animation-timing-function: ease-in-out;
+  }
+  64% {
+    transform: translateY(0) rotate(calc(var(--dir) * 0.75deg));
+    animation-timing-function: ease-in-out;
+  }
+  84% {
+    transform: translateY(0) rotate(calc(var(--dir) * -0.3deg));
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes idc-swing {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  12.5% {
+    transform: rotate(calc(var(--swing-dir, 1) * 2deg));
+    animation-timing-function: ease-in-out;
+  }
+  37.5% {
+    transform: rotate(calc(var(--swing-dir, 1) * -1.25deg));
+    animation-timing-function: ease-in-out;
+  }
+  62.5% {
+    transform: rotate(calc(var(--swing-dir, 1) * 0.7deg));
+    animation-timing-function: ease-in-out;
+  }
+  87.5% {
+    transform: rotate(calc(var(--swing-dir, 1) * -0.3deg));
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes idc-glare {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .idc-rod {
+    animation: idc-rod-in 500ms ease-out both;
+  }
+  .idc-hanger {
+    animation: idc-drop calc(2200ms + var(--v, 0) * 180ms) both;
+    animation-delay: calc(120ms + var(--i, 0) * 90ms);
+  }
+  .idc-swing.is-swinging {
+    animation: idc-swing 2400ms both;
+  }
+  .idc-swing.is-swinging .idc-glare {
+    animation: idc-glare 1300ms ease-out both;
+  }
+}
