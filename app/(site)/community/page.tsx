@@ -6,9 +6,9 @@ import { getSettings } from "@/lib/data";
 import { siteConfig } from "@/lib/siteConfig";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Cells, CornerCluster } from "@/components/ui/Cells";
 import { Container } from "@/components/ui/Container";
+import { RewardsSection } from "@/components/ui/RewardsSection";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, Hl, SectionHeading } from "@/components/ui/SectionHeading";
@@ -23,12 +23,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/community" },
   openGraph: { url: "/community", title: "Community – AWS Student Builder Group MYU", description },
 };
-
-const rewards = [
-  { value: "$449", label: "12 months of AWS Skill Builder Premium" },
-  { value: "$30", label: "AWS credits on earning 7 and 14 badges" },
-  { value: "$100", label: "AWS certification voucher on earning 21 badges" },
-];
 
 const questions = [
   {
@@ -109,45 +103,20 @@ export default async function CommunityPage() {
         </Container>
       </section>
 
-      <Section tone="deep" texture glow="left" labelledBy="rewards-title">
-        <SectionHeading
-          id="rewards-title"
-          eyebrow="AWS student rewards"
-          title={
-            <>
-              AWS rewards worth up to <Hl>$579</Hl>
-            </>
-          }
-          description="Create an AWS Builder account, verify your student status with a university email address or supporting documents, and claim your AWS student rewards. No credit card is required."
-        />
-
-        {giveaway.enabled && giveaway.text ? (
-          <div
-            role="status"
-            className="mt-8 flex items-start gap-3 rounded-tag border-[1.5px] border-line-divider bg-surface-1 px-4 py-3"
-          >
-            <Info aria-hidden className="mt-0.5 size-5 flex-none text-mint" />
-            <p className="text-body text-text-1">{giveaway.text}</p>
-          </div>
-        ) : null}
-
-        <ul className="mt-[var(--m)] grid gap-4 md:grid-cols-3">
-          {rewards.map((r) => (
-            <li key={r.value}>
-              <Card className="flex h-full flex-col gap-3 p-6 md:p-8">
-                <p className="text-title text-text-1">{r.value}</p>
-                <p className="text-body text-text-2">{r.label}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-label text-text-3">Values as published by the AWS student rewards programme.</p>
-          <ButtonLink href={links.builderCenter} icon="external">
-            Claim your rewards
-          </ButtonLink>
-        </div>
-      </Section>
+      <RewardsSection
+        href={links.builderCenter}
+        notice={
+          giveaway.enabled && giveaway.text ? (
+            <div
+              role="status"
+              className="flex items-start gap-3 rounded-tag border-[1.5px] border-line-divider bg-surface-1 px-4 py-3"
+            >
+              <Info aria-hidden className="mt-0.5 size-5 flex-none text-mint" />
+              <p className="text-body text-text-1">{giveaway.text}</p>
+            </div>
+          ) : null
+        }
+      />
 
       <Section labelledBy="connected-title">
         <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
