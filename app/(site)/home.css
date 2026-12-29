@@ -1,0 +1,240 @@
+/*
+ * Homepage light effects. Loaded only by app/(site)/page.tsx; every class is prefixed `hx-`
+ * so nothing here can touch another page.
+ *
+ * Motion uses opacity and the individual transform properties (translate, scale, rotate),
+ * so it composes with Tailwind's own translate utilities and stays on the compositor.
+ * Everything that moves is switched off for prefers-reduced-motion.
+ */
+
+/* ---------- hover and keyboard focus: cards glow (no motion needed) ---------- */
+
+.hx-lift > li > * {
+  transition:
+    translate 260ms var(--ease-brand),
+    border-color 260ms var(--ease-brand),
+    box-shadow 260ms var(--ease-brand);
+}
+.hx-lift > li > *:focus-within {
+  border-color: rgb(30 227 123 / 0.5);
+  box-shadow: 0 18px 40px -22px rgb(30 227 123 / 0.45);
+}
+@media (hover: hover) {
+  .hx-lift > li > *:hover {
+    border-color: rgb(30 227 123 / 0.5);
+    box-shadow: 0 18px 40px -22px rgb(30 227 123 / 0.45);
+  }
+}
+
+/* The light sweep lives inside mint buttons and bars; it is still in reduced motion. */
+.hx-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hx-shine::after {
+  content: "";
+  position: absolute;
+  z-index: -1; /* above the mint fill, below the label */
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.38) 48%,
+    rgb(255 255 255 / 0.12) 56%,
+    transparent 70%
+  );
+  translate: -110% 0;
+}
+
+/* A soft beam of light that drifts across the hero now and then. */
+.hx-beam {
+  position: absolute;
+  z-index: -5; /* above the texture and glow (-10), below the content */
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 28%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(30 227 123 / 0.05) 40%,
+    rgb(30 227 123 / 0.09) 50%,
+    rgb(30 227 123 / 0.05) 60%,
+    transparent 100%
+  );
+  rotate: 14deg;
+  opacity: 0;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes hx-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes hx-breathe {
+  0%,
+  100% {
+    opacity: 0.8;
+    scale: 0.96;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+
+@keyframes hx-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Deploy glyph: a pulse of light climbs the arrow. */
+@keyframes hx-signal {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  18% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes hx-shine {
+  0% {
+    translate: -110% 0;
+  }
+  22%,
+  100% {
+    translate: 110% 0;
+  }
+}
+
+@keyframes hx-beam {
+  0% {
+    opacity: 0;
+    translate: -120% 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    translate: 420% 0;
+  }
+}
+
+@keyframes hx-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- motion (off for reduced motion) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hx-float {
+    animation: hx-float 7s ease-in-out infinite;
+  }
+  .hx-breathe {
+    animation: hx-breathe 9s ease-in-out infinite;
+  }
+  .hx-beam {
+    animation: hx-beam 14s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+  }
+
+  /* Hero corner cells (the last three children are the filled ones). */
+  .hx-twinkle > :nth-last-child(1) {
+    animation: hx-twinkle 4.2s ease-in-out infinite;
+  }
+  .hx-twinkle > :nth-last-child(2) {
+    animation: hx-twinkle 5.6s ease-in-out 1.4s infinite;
+  }
+  .hx-twinkle > :nth-last-child(3) {
+    animation: hx-twinkle 4.8s ease-in-out 2.6s infinite;
+  }
+
+  /*
+   * Final call-to-action deploy glyph: 7×8 outlined field (56 cells) then the 16 glyph cells,
+   * row by row from the top. The pulse starts at the bottom row and travels up to the tip.
+   */
+  .hx-signal > :nth-child(n + 57) {
+    animation: hx-signal 3.2s ease-in-out infinite;
+  }
+  .hx-signal > :nth-child(n + 68) {
+    animation-delay: 0s; /* base: DDDDD */
+  }
+  .hx-signal > :nth-child(67) {
+    animation-delay: 0.16s;
+  }
+  .hx-signal > :nth-child(66) {
+    animation-delay: 0.32s;
+  }
+  .hx-signal > :nth-child(n + 61):nth-child(-n + 65) {
+    animation-delay: 0.48s;
+  }
+  .hx-signal > :nth-child(n + 58):nth-child(-n + 60) {
+    animation-delay: 0.64s;
+  }
+  .hx-signal > :nth-child(57) {
+    animation-delay: 0.8s; /* tip */
+  }
+
+  .hx-shine::after {
+    animation: hx-shine 6.5s cubic-bezier(0.4, 0, 0.2, 1) 1.8s infinite;
+  }
+
+  @media (hover: hover) {
+    .hx-lift > li > *:hover {
+      translate: 0 -4px;
+    }
+  }
+  .hx-lift > li > *:focus-within {
+    translate: 0 -4px;
+  }
+
+  /* Headings and cards rise into view as you scroll (browsers with scroll-driven animations). */
+  @supports (animation-timeline: view()) {
+    .hx-reveal,
+    .hx-stagger > li {
+      animation: hx-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .hx-stagger > li:nth-child(2) {
+      animation-range: entry 6% entry 76%;
+    }
+    .hx-stagger > li:nth-child(3) {
+      animation-range: entry 12% entry 82%;
+    }
+    .hx-stagger > li:nth-child(4) {
+      animation-range: entry 18% entry 88%;
+    }
+  }
+}

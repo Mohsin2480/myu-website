@@ -15,6 +15,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { Marquee } from "@/components/ui/Marquee";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, Hl, SectionHeading } from "@/components/ui/SectionHeading";
+import "./home.css";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.name },
@@ -104,7 +105,7 @@ const involvement = [
 function JoinButtons({ meetup, whatsapp, center }: { meetup: string; whatsapp: string; center?: boolean }) {
   return (
     <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
-      <ButtonLink href={meetup} icon="arrow">
+      <ButtonLink href={meetup} icon="arrow" className="hx-shine">
         Become a member
       </ButtonLink>
       <ButtonLink href={whatsapp} variant="secondary" iconLeft={<WhatsAppIcon className="size-5" />}>
@@ -152,11 +153,15 @@ export default async function HomePage() {
       {/* ---------- hero ---------- */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
         <div aria-hidden className="absolute inset-0 -z-10 texture [--tx:75%] [--ty:35%]" />
-        <div aria-hidden className="absolute -top-40 -right-60 -z-10 size-[48rem] max-w-none glow-bg" />
+        <div
+          aria-hidden
+          className="hx-breathe absolute -top-40 -right-60 -z-10 size-[48rem] max-w-none glow-bg"
+        />
+        <div aria-hidden className="hx-beam" />
         <Cells
           cols={4}
           rows={3}
-          className="top-0 right-0 -z-10 hidden md:block"
+          className="hx-twinkle top-0 right-0 -z-10 hidden md:block"
           outlineField={[0, 0, 4, 3]}
           cells={[
             { c: 3, r: 0, kind: "mint" },
@@ -179,7 +184,7 @@ export default async function HomePage() {
             </p>
             <JoinButtons meetup={links.meetup} whatsapp={links.whatsapp} />
           </div>
-          <div className="relative mx-auto w-full max-w-md md:max-w-none">
+          <div className="hx-float relative mx-auto w-full max-w-md md:max-w-none">
             <Image
               src={heroHome}
               alt="Illustration of a blue AWS Student Builder Group lanyard with a friendly ghost and sparkles"
@@ -201,6 +206,7 @@ export default async function HomePage() {
       <Section labelledBy="bridging-title">
         <SectionHeading
           id="bridging-title"
+          className="hx-reveal"
           eyebrow="About the chapter"
           title={
             <>
@@ -209,7 +215,7 @@ export default async function HomePage() {
           }
           description="AWS Student Builder Groups are university communities supported directly by Amazon Web Services. Our chapter provides students with access to AWS technologies, mentorship from certified cloud architects and clear pathways into cloud careers."
         />
-        <ul className="mt-[var(--m)] grid gap-4 md:grid-cols-3">
+        <ul className="hx-lift hx-stagger mt-[var(--m)] grid gap-4 md:grid-cols-3">
           {bridging.map((c, i) => (
             <li key={c.title}>
               <FeatureCard index={i + 1} title={c.title}>
@@ -225,6 +231,7 @@ export default async function HomePage() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             id="offer-title"
+            className="hx-reveal"
             eyebrow="Member benefits"
             title={
               <>
@@ -239,7 +246,7 @@ export default async function HomePage() {
             </ButtonLink>
           </div>
         </div>
-        <ul className="mt-[var(--m)] grid gap-4 sm:grid-cols-2">
+        <ul className="hx-lift hx-stagger mt-[var(--m)] grid gap-4 sm:grid-cols-2">
           {offers.map((c, i) => (
             <li key={c.title}>
               <FeatureCard index={i + 1} title={c.title}>
@@ -252,7 +259,7 @@ export default async function HomePage() {
 
       {/* ---------- builder center ---------- */}
       <Section labelledBy="builder-title">
-        <Card className="overflow-hidden">
+        <Card className="hx-reveal overflow-hidden">
           <div className="relative grid gap-8 p-6 md:grid-cols-[1.4fr_1fr] md:p-10">
             <SectionHeading
               id="builder-title"
@@ -269,7 +276,7 @@ export default async function HomePage() {
               <CheckList items={["900+ guided labs", "Skill Builder Premium", "Certification roadmaps"]} />
             </div>
           </div>
-          <CtaBar href={links.builderCenter} action="Register on Builder Center" />
+          <CtaBar href={links.builderCenter} action="Register on Builder Center" className="hx-shine" />
         </Card>
       </Section>
 
@@ -278,6 +285,7 @@ export default async function HomePage() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
           <SectionHeading
             id="faq-title"
+            className="hx-reveal"
             eyebrow="Getting started"
             size="heading"
             title={
@@ -294,6 +302,7 @@ export default async function HomePage() {
       <Section tone="deep" labelledBy="involved-title" className="pt-0!">
         <SectionHeading
           id="involved-title"
+          className="hx-reveal"
           eyebrow="Get involved"
           title={
             <>
@@ -302,7 +311,7 @@ export default async function HomePage() {
           }
           description={`Organizations and professionals can support students at ${siteConfig.universityName} by sponsoring the chapter or by speaking at its events.`}
         />
-        <ul className="mt-[var(--m)] grid gap-4 md:grid-cols-2">
+        <ul className="hx-lift hx-stagger mt-[var(--m)] grid gap-4 md:grid-cols-2">
           {involvement.map((c) => (
             <li key={c.href}>
               <Card className="flex h-full flex-col items-start gap-4 p-6 md:p-8">
@@ -322,16 +331,16 @@ export default async function HomePage() {
         <div aria-hidden className="absolute inset-0 -z-10 texture [--tx:50%] [--ty:50%]" />
         <div
           aria-hidden
-          className="absolute top-1/2 left-1/2 -z-10 size-[44rem] max-w-none -translate-x-1/2 -translate-y-1/2 glow-bg"
+          className="hx-breathe absolute top-1/2 left-1/2 -z-10 size-[44rem] max-w-none -translate-x-1/2 -translate-y-1/2 glow-bg"
         />
         <Cells
           cols={7}
           rows={8}
-          className="top-0 right-0 -z-10 hidden [--m:1.75rem] xl:block"
+          className="hx-signal top-0 right-0 -z-10 hidden [--m:1.75rem] xl:block"
           outlineField={[0, 0, 7, 8]}
           cells={glyphCells(glyphs.deploy, 1, 1)}
         />
-        <Container className="flex flex-col items-center gap-6 text-center">
+        <Container className="hx-reveal flex flex-col items-center gap-6 text-center">
           <Eyebrow center>Membership</Eyebrow>
           <h2 id="cta-title" className="max-w-3xl text-title text-balance">
             Begin your cloud <Hl>journey.</Hl>
