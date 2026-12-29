@@ -104,6 +104,8 @@ Every button on the site (Become a member, Join on WhatsApp, Claim your rewards,
 2. Paste the new full link (it must start with `https://`) or type the new email or phone number.
 3. Click **Save settings**. The site updates immediately.
 
+The **AWS Builder Center invite** link also drives the QR code in the "Unlock up to $579" section on the Community page. Change the link and the QR code updates on the next page load. After a change, scan the code with a phone once to check it.
+
 ## Read contact messages
 
 Messages sent from the Contact page land in **Inbox**.
